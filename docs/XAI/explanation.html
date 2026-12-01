@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "dark";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-45147cd7.js";
+            window.path_to_searchindex_js = "../searchindex-7fa372be.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-90c7a4fb.js"></script>
@@ -180,129 +180,250 @@
                     <main>
                         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="explanation"><a class="header" href="#explanation">Explanation</a></h1>
-<p>This post describes what <em>explanations</em> are in the context of artificial intelligence.</p>
-<!-- In some papers _explainability_ and _interpretability_ are distinguished; in other papers, they are not. In this post, they are not, but _explainability_ is preferred. -->
+<p>This post is an introduction to explanations.</p>
 <hr>
-<h2 id="definitions"><a class="header" href="#definitions">Definitions</a></h2>
+<h2 id="what-is-an-explanation"><a class="header" href="#what-is-an-explanation">What is an explanation?</a></h2>
 <!-- They are more than the presentation of causes, though that is an essential aspect.  -->
-<p><em>What is an explanation?</em> Here is definition from "<a href="https://aaai.org/papers/16009-16009-how-people-explain-action-and-autonomous-intelligent-systems-should-too/">How People Explain Action (and Autonomous Intelligent Systems Should Too)</a>" (2017):</p>
+<p>In <a href="https://fitelson.org/woodward/hempel_oppenheim.pdf">Studies in The Logic of Explanation</a>, Hempel and Oppenheim (1948) give one definition of <em>explanation</em>:</p>
+<!-- I cut off this text to make it brief, but they compare it to a "mere description". -->
 <blockquote>
-<p>Explanation is arguably a three-value predicate: someone, a communicator, explains something to someone, an audience. The success of an explanation therefore depends on several critical audience factors—assumptions, knowledge, and interests that an audience has when decoding the explanation.</p>
+<p>To explain the phenomena in the world of our experience, to answer the question "why?" rather than only the question "what?", is one of the foremost objectives of rational enquiry (...)</p>
 </blockquote>
-<!-- That's a step forwards. But what is _explains_? -->
-<p><a href="https://dl.acm.org/doi/10.1145/3287560.3287574">Explaining Explanations in AI</a> also defines of explanations and explanation in AI:</p>
+<p><a href="https://aaai.org/papers/16009-16009-how-people-explain-action-and-autonomous-intelligent-systems-should-too/">How People Explain Action (...)</a> (Malle et. al., 2017) emphasises the social interaction involved in explanations:</p>
 <blockquote>
-<p>(...) "explanation" refers to numerous ways of exchanging information about a phenomenon, in this case the functionality of a model or the rationale and criteria for a decision, to different stakeholders (Lipton, 2016; Miller, 2017).</p>
+<p>Explanation is arguably a three-value predicate: someone, a communicator, explains something to someone, an audience.</p>
 </blockquote>
-<p>Inspired by <a href="https://doi.org/10.1016/j.artint.2018.07.007">Explanation in artificial intelligence: insights from the social sciences</a>, this post defines <em>explanation</em> as:</p>
+<p>More recently, in the book "Why we ask why?" (2026), Tania Lombrozo defines <em>explanation</em> in similar terms to Hempel and Oppenheim's<sup class="footnote-reference" id="fr-lomb_hemp-1"><a href="#footnote-lomb_hemp">1</a></sup> (using italics as the original quote does):</p>
 <blockquote>
-<p><strong>Explanation</strong></p>
-<p>A two-step process involving <code>1.</code> the generation of explanatory hypotheses (cognitive process) and <code>2.</code> the communication to an audience (social process) including ourselves. The steps may repeat indefinitely.</p>
+<p><em>Explanations are responses to actual or implied why- or how-questions that offer understanding about what's being explained</em>.</p>
 </blockquote>
-<p>Explaining can expose a lack (or illusion) of understanding; it can also show and improve understanding. Eventually, one hypothesis may be selected until it is either:</p>
+<p><a href="https://doi.org/10.1016/j.artint.2018.07.007">Explanation in artificial intelligence: insights from the social sciences</a> (2019), Miller proposes that explanation is both a process and a product.<sup class="footnote-reference" id="fr-miller_from_lombrozo-1"><a href="#footnote-miller_from_lombrozo">2</a></sup></p>
+<p>Inspired by those views, we specify the process of explaining as:</p>
+<ol>
+<li>There is a phenomenon to explain (explanandum),</li>
+<li>Hypotheses are generated and selected (cognitive process),</li>
+<li>Hypotheses and descriptions are communicated to an audience (social process).</li>
+</ol>
+<p>All or some of the above steps may repeat; for example, by refining the explanandum and re-evaluating the hypotheses. Eventually, one "best" explanation or hypothesis is <em>selected</em> until it is either:</p>
 <ul>
 <li>Contradicted by experience (falsified),</li>
 <li>Superseded by a simpler or more general one,</li>
-<li>Shown to be inconsistent with prior knowledge.</li>
+<li>Shown to be inconsistent with prior knowledge,  <!-- - False consequences, -->
+  <!-- - Fails to explain other cases, -->
+</li>
+<li>Other reasons.</li>
 </ul>
-<p>So the <em>cognitive process</em> involves the generation of hypotheses, theories and reasons, which in turn reflect our <em>understanding</em> about how something works.</p>
-<p>In the paper "<a href="https://www.cell.com/cell-reports-physical-science/fulltext/S2666-3864(25)00115-8">From scientific theory to duality of predictive artificial intelligence models</a>" it is stated, of <em>scientific understanding of a phenomenon</em> (references removed):</p>
+<p>The <em>product</em> view, on the other hand, is the resulting or distilled version of this process.</p>
+<hr><details>
+<summary>Scientific Explanation (optional section, click or tap to open)</summary>
+<p>Scientific explanation is a type of explanation, so it inherits all the characteristics mentioned earlier.</p>
+<p>What makes it <em>scientific</em> is a complex topic. On the whole, scientific explanations tend to be general, supported by large bodies of knowledge (including theories and laws), and the hypotheses (usually) need to be testable (falsifiable).</p>
+<p>This paper on the <a href="https://www.cell.com/cell-reports-physical-science/fulltext/S2666-3864(25)00115-8">duality of predictive models</a> describes what constitutes <em>scientific understanding</em> of a phenomenon (references removed) as:</p>
 <blockquote>
 <p>(...) if there is an underlying intelligible theory such that scientists can qualitatively comprehend the consequences of this theory without the need for quantitative analysis and exact calculations.</p>
 </blockquote>
-<!-- This "qualitative comprehension" seems (intuitively at least) to be related to causality (scientific?), but maybe also to familiarity with a reference case (everyday?). -->
-<!-- In the case of _AI-models_ (either approximations or the original ones) we may also require to know its assumptions (e.g. is it causal or correlative?), domain of applicability, accuracy and other model characteristics. -->
-<h2 id="contrastive-questions-and-explanations"><a class="header" href="#contrastive-questions-and-explanations">Contrastive Questions (and Explanations)</a></h2>
-<!-- Contrastive and counterfactual explanations are related. -->
-<p><a href="http://arxiv.org/abs/1712.00547">Miller et al.,</a> define contrastive questions as:</p>
+</details>
+<hr>
+<p>Let's now dive into the first of the two process involved in an explanation.</p>
+<h2 id="the-cognitive-process"><a class="header" href="#the-cognitive-process">The Cognitive Process</a></h2>
+<!-- The first part of the process of explaining is the cognitive process. -->
+<p>In the earlier definition by Lombrozo, a word stands out: <em>understanding</em>. She adds:</p>
+<blockquote>
+<p>For an explanation to successfully generate understanding, its recipient has to do some work to connect the dots between the explanation and what's being explained.</p>
+</blockquote>
+<p>And then includes an important characteristic:</p>
+<blockquote>
+<p>This is what we demand of explanations: that they give us understanding by identifying what differentiates what we are trying to explain (...) from some contrastive alternative (...)</p>
+</blockquote>
+<p>In summary, the cognitive process aims to produce <em>understanding</em> by "connecting the dots" or generating hypotheses against a contrasting case (which can be implicit).<sup class="footnote-reference" id="fr-causal-1"><a href="#footnote-causal">3</a></sup></p>
+<p>Let's now expand on contrastive questions and explanations.</p>
+<h3 id="alternative-outcomes-contrastive-questions"><a class="header" href="#alternative-outcomes-contrastive-questions">Alternative Outcomes (Contrastive Questions)</a></h3>
+<p><a href="http://arxiv.org/abs/1712.00547">Miller et. al.</a> state that assigning causes is "<em>necessary to provide explanations</em>"<sup class="footnote-reference" id="fr-attribution-1"><a href="#footnote-attribution">4</a></sup>.</p>
+<p>And rather than <em>complete</em> causal chains, humans tend to <em>select</em> or prioritise some causes over others. Choosing a reference case can help with this task, as <a href="https://www.researchgate.net/publication/232592695_The_problem_of_causal_selection">Hesslow</a> argues:</p>
+<blockquote>
+<p>What I want to suggest, then, is that the explanandum should be construed as a relation which involves three things: an <em>object a</em>, an <em>object of comparison b</em> and an <em>explanandum property E</em> which a has and b does not have.</p>
+</blockquote>
+<p>The book "Why we ask why?" states a similar idea:</p>
+<blockquote>
+<p>This is what we demand of explanations: that they give us understanding by identifying what differentiates what we are trying to explain (...) from some contrastive alternative (...)</p>
+</blockquote>
+<p>And also <a href="http://arxiv.org/abs/1712.00547">Miller et. al.</a>:</p>
 <blockquote>
 <p>Perhaps the most important result from this work is that explanations are <em>contrastive</em>; or more accurately, <em>why–questions</em> are contrastive. That is, <em>why–questions</em> are of the form "<em>Why P rather than Q?</em>", where <em>P</em> is the <em>fact</em> that requires explanation, and <em>Q</em> is some <em>foil</em> case that was expected.</p>
 </blockquote>
-<!-- > [!NOTE] -->
-<!-- > (Not sure of this...) -->
-<!-- > This is also how we can define a counterfactual question, so at a rough level contrastive and counterfactual questions (and explanations) are the same. -->
-<p>They argue that <em>all</em> why-questions are contrastive, since even those without explicit contrast such as "Why P?" still have an implicit one.</p>
-<p>If we can find a useful <em>foil</em>, then answering the question is easier, as we only need to focus on the differences between these two cases to generate a contrastive explanation.</p>
-<!-- Everyday explanations tend to be _contrastive_. Comparing reduces ts complexity by focusing on differences that matter, that the explainee may ignore. -->
-<h3 id="counterfactuals"><a class="header" href="#counterfactuals">Counterfactuals</a></h3>
-<p>Notice how "<em>What would have happened if ...</em>" is exactly a counterfactual, and "<em>Why P rather than Q?</em>" involves an alternative fact: counterfactuals are useful for providing causal explanations. However, not all causal explanations require counterfactuals (this is rung 3 of Judea Pearl's <em>Ladder of Causation</em>)</p>
-<p>For <em>scientific</em> explanation, this is more rigorous and there are also other mechanisms (e.g. Pearl's Ladder of Causation).</p>
-<!-- However, this isn't entirely correct or complete: we don't only explain by assigning _causes_ in a rigorous way, but we use that form "a cause" for things we know are probably just correlated, but can't quite point at a causal mechanism. -->
-<p>If we have a mathematical model, we attribute as "cause" of an output, a certain input or feature value; but in that case, it's not the cause for the real world event but for the model's output. Whether it accurately models the real world or not, is a different question.</p>
-<p>On choosing relevant counterfactuals (or foils), the paper "<a href="https://heinonline.org/hol-cgi-bin/get_pdf.cgi?handle=hein.journals/hjlt31&amp;section=29c">Counterfactual explanations without opening the black box (...)</a>" requires the counterfactual to be <em>a close, possible world</em>:</p>
+<p>In the case of "Why P?" questions there is usually an <em>implicit</em> foil; Miller gives an example of this case:</p>
+<blockquote>
+<p>(...) "Why did Mr. Jones open the window?" with the response "Because he was hot" is not useful if the implied foil is Mr. Jones turning on the air conditioner, as this explains both the fact and the foil; or if the implied foil was why Ms. Smith, who was sitting closer to the window, did not open it instead, as the cited cause does not refer to a cause of Ms. Smith's lack of action.</p>
+</blockquote>
+<p>In summary, comparison is a way to subtract similarities and focus on the differences, which ideally will be explanatory. This is why explanations are considered <em>contrastive</em>.</p>
+<p>We can aggregate these concepts into a diagram:</p>
+<pre class="mermaid">flowchart TB
+subgraph "Why Y1 rather than Y2?"
+A["P1,Q,R,..."]--&gt;B["Y1"]
+C["P2,Q,R,..."]--&gt;D["Y2"]
+end
+
+subgraph "Why Y1?"
+X["P,Q,R,..."]--&gt;Y["Y1"]
+end
+</pre>
+
+<p>As a hypothetical example consider "Y1 = It snows." when P = P1 and "Y2 = It rains." when P = P2. So we ask: Why did it snow rather than rain? Because P's value was P1 (had it been P2 it would have rained instead).</p>
+<blockquote class="blockquote-tag blockquote-tag-important">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p>
+<p>By cancelling causes leading to both outcomes (or similarities) and focusing on the differences, contrasts simplify explanation generation.</p>
+</blockquote>
+<h4 id="the-case-of-not-a"><a class="header" href="#the-case-of-not-a">The case of "Not A"</a></h4>
+<p>When we ask "<em>Why did it rain today?</em>", then assuming the foil "not rain" isn't very helpful. We would be inspecting all the causes leading to "rain".</p>
+<p>If instead we ask <em>Why did it rain rather than hail?</em> then at least many necessary causes are shared, and don't need consideration (only the differences do).</p>
+<h4 id="causal-graphs"><a class="header" href="#causal-graphs">Causal Graphs</a></h4>
+<!-- Aspects of graphs: root simplicity (n root nodes), node breadth (n connections of a node)... -->
+<p>The graph shown earlier is a simple causal graph, a topic which will soon be expanded (not in this post).</p>
+<p>We have mentioned that understading is related to "connecting the dots", "hypothesis generation" and philosophers usually take it as <em>how things hang together</em> or how they are related.<sup class="footnote-reference" id="fr-mu-1"><a href="#footnote-mu">5</a></sup></p>
+<p>Most of these ideas of <em>understanding</em> can be seen as variations on the more formal idea of a causal graph (or just graphs when they aren't causal such as under classification).</p>
+<p>Or less confidently, the building of the graphs seems (one way) to get understanding, and what allows us to predict and reuse our gained understanding.</p>
+<!-- Causes far in a causal graph usually require so we need more "dots", until the relationship becomes mechanistically clear.) -->
+<h4 id="the-challenge-that-remains"><a class="header" href="#the-challenge-that-remains">The challenge that remains</a></h4>
+<p>However, selecting a useful reference case (or foil), one that isolates the relevant causes, is far from trivial. As <a href="https://dl.acm.org/doi/10.1145/3287560.3287574">Explaining Explanations in AI</a> states:</p>
+<blockquote>
+<p>However, choosing a relevant set of cases or events against which contrastive explanations are provided is not a straightforward challenge. (...)</p>
+</blockquote>
+<p>Often multiple foils may be proposed, leading to different explanations.</p>
+<hr><details>
+<summary>Aside on Counterfactuals (optional section, click or tap to open)</summary>
+<h3 id="the-idea-of-counterfactuals"><a class="header" href="#the-idea-of-counterfactuals">The Idea of Counterfactuals</a></h3>
+<!-- We have considered that causes are necessary for explanations, and how foils can help us answer  -->
+<!-- When asking "Why P rather than Q?" the foil is a counterfactual,  -->
+<p><em>Counterfactual</em> is a general term that means <em>contrary to the facts</em>.</p>
+<p>Counterfactuals <em>aren't restricted to</em> causal inference (c.f. <a href="#alternative-sources-and-outcomes-counterfactual-explanations">"Counterfactual Explanations"</a>), but they <em>can be used to</em> define causes, as we do next.</p>
+<p>Consider two events: A and B. Consider also that, had A not happened first, B wouldn't have happened next. We conclude that A is the cause of B (via a counterfactual view of causes).</p>
+<p>This definition doesn't imply we must know <em>how</em> A leads to B. It is a <em>cause</em> if it solves the counterfactual.</p>
+<p><em>How do counterfactuals relate to contrastive explanations?</em> They relate in two ways:</p>
+<ol>
+<li>Because the <em>foil</em> itself is a counterfactual,</li>
+<li>Because we are inferring a cause; that is, an answer to our question would imply the counterfactual "Had X (the cause) not happened P wouldn't have happened but Q would."</li>
+</ol>
+<p>We have argued that the cognitive process (of an explanation) often involves (and benefits from) using contrastive questions such as: "Why P rather than Q?". Contrastive questions aim to spotlight some event that leads to P and to "not Q".</p>
+<p>Next, we will continue to explore contrastive explanations but change the question slightly.</p>
+</details>
+<hr>
+<h3 id="alternative-sources-what-if-"><a class="header" href="#alternative-sources-what-if-">Alternative Sources (What if ...?)</a></h3>
+<p>What-if questions (or Alternative Sources) ask what would be the outcome <em>after changing</em> the initial state; the unknown is the effect or outcome.</p>
+<p>They ask: "What would happen with the outcome if we change the input (or source)?"</p>
+<p>It may involve changing an existing cause, or appending a new one. For example: What if we add water to the lit fire?</p>
+<p>Visually:</p>
+<pre class="mermaid">flowchart TB
+subgraph "What if X' rather than X?"
+X--&gt;Y
+X'["X'"]--&gt;Z["?"]
+end
+</pre>
+
+<h3 id="alternative-sources-and-outcomes-counterfactual-explanations"><a class="header" href="#alternative-sources-and-outcomes-counterfactual-explanations">Alternative Sources and Outcomes (Counterfactual Explanations)</a></h3>
+<p><a href="https://heinonline.org/hol-cgi-bin/get_pdf.cgi?handle=hein.journals/hjlt31&amp;section=29c">Counterfactual explanations without opening the black box (...)</a> defines "Counterfactual Explanations" as:</p>
 <blockquote>
 <p>We define Counterfactual Explanations as statements taking the form: Score p was returned because variables V had values (v1, v2,...) associated with them. If V instead had values (v1', v2',...), and all other variables had remained constant, score p' would have been returned.</p>
 <p>While many such explanations are possible, an ideal counterfactual explanation would alter values as little as possible and represent a closest world under which score p' is returned instead of p. The notion of a "closest possible world" is thus implicit in our definition.</p>
 </blockquote>
-<!-- But in fact, we can't know in advance which metric to use.-->
-<p>Another kind of counterfactual seeks for the output to remain the same rather than to change (for fairness purposes), as they state:</p>
+<p>So instead of the question "<em>Why P rather than Q?</em>" we ask "<em>What minimal changes (to the inputs) take us from P to P' (or Q)?</em>".</p>
+<!-- But we can't know in advance which metric to use.-->
+<pre class="mermaid">flowchart TB
+subgraph "Smallest X to X' shift to change Y to Y'?"
+subgraph W[Initial]
+direction LR
+X--&gt;Y
+end
+subgraph Q["Changes To"]
+direction LR
+X'["~X"]--&gt;Z["Y'"]
+end
+W --&gt; Q
+end
+</pre>
+
+<p>Another kind of counterfactual seeks for the output to remain the same rather than to change (for fairness purposes), they state:</p>
 <blockquote>
 <p>Kusner et al.58 consider counterfactuals where the subject belongs to a different race or sex, and require that the decision made remain the same under such a counterfactual for it to be considered fair. In contrast, we consider counterfactuals in which the decision differs from its current state.</p>
 </blockquote>
-<p>Often, multiple counterfactual explanations may be preferred, so that the subject can choose the optimal one.</p>
-<p><em>How do we give an explanatory hypothesis based on counterfactuals?</em> If the cause "X" leads to both P and Q, then it can't explain why only one occurred. So we want a case where P needs "X" to have happened, while "not X" is required for Q.</p>
-<p>The paper <a href="http://arxiv.org/abs/1712.00547">Beware of Inmates Running the Asylum</a> has an interesting example:</p>
-<blockquote>
-<p>(...) "Why did Mr. Jones open the window?" with the response "Because he was hot" is not useful if the implied foil is Mr. Jones turning on the air conditioner, as this explains both the fact and the foil; or if the implied foil was why Ms. Smith, who was sitting closer to the window, did not open it instead, as the cited cause does not refer to a cause of Ms. Smith's lack of action.</p>
-</blockquote>
-<!-- The _foil_ focuses the explanation on "What leads to P and not to Q". Similarly it ignores what leads to both. This is usually easier to explain than the standalone fact P. -->
-<!-- , and can also reduce confusion. -->
-<h2 id="attribution-theory"><a class="header" href="#attribution-theory">Attribution Theory</a></h2>
-<p>Attribution theory is about how people assign causes to events. Assigning causes is <a href="http://arxiv.org/abs/1712.00547">Miller et. al.</a> "<em>necessary to provide explanations</em>".</p>
-<p>They distinguish <em>social</em> from <em>general</em> causal attribution. For the <em>general</em> case, they state (references removed):</p>
-<blockquote>
-<p>Research on how people connect causes shows that they do so by undertaking a mental simulation of <em>what would have happened</em> had some other event turned out differently.</p>
-</blockquote>
-<p>It's similar for social attribution, but uses a belief, desires, intents and traits (of people) as causes.</p>
-<p>Importantly, when there are many variables, the combinatoric is large, and this would be unfeasible, so people must select a few counterfactuals to simulate, giving rise to the <em>causal selection</em> problem. They add:</p>
-<blockquote>
-<p>However, simulating an entire causal chain is infeasible in most cases, so cognitive scientists and social psychologists have studied how people decide which events to 'undo' (the counterfactuals) to determine cause. For example, people tend to undo more proximal causes over more distal causes [Miller and Gunasegaram, 1990], abnormal events over normal events [Kahneman and Tversky, 1982], and events that are considered more 'controllable' [Girotto et al., 1991].</p>
-</blockquote>
-<h2 id="more-on-contrastive-questions-and-explanations"><a class="header" href="#more-on-contrastive-questions-and-explanations">More on Contrastive Questions (and Explanations)</a></h2>
-<p><a href="https://www.researchgate.net/publication/232592695_The_problem_of_causal_selection">Hesslow</a> states:</p>
-<blockquote>
-<p>What I want to suggest, then, is that the explanandum should be construed as a relation which involves three things: an <em>object a</em>, an <em>object of comparison b</em> and an <em>explanandum property E</em> which a has and b does not have.</p>
-</blockquote>
-<p>The complexity, of course, lies on formulating a question that makes the important difference with a reference case obvious.</p>
-<p>In many cases, the complexity is finding a good, relevant foil. As <a href="https://dl.acm.org/doi/10.1145/3287560.3287574">Explaining Explanations in AI</a> states:</p>
-<blockquote>
-<p>However, choosing a relevant set of cases or events against which contrastive explanations are provided is not a straightforward challenge. The way in which information is transferred has a substantial impact on the quality and psychological acceptability of explanations (Hilton, 1990).</p>
-</blockquote>
-<p>The last sentence is related to the social process of explaining, which we describe in this post (<em>relevance</em> from Gricean Maxims).</p>
-<p>Researchers have pointed out many heuristics used by humans to favour some candidate causes (causal hypotheses) over others: proximal over distal events (in the causal chain of events); abnormal or unexpected events; controllable events, deviation from theoretical ideals, model, predictive power, responsibility, and so forth.</p>
-<p>But those are taken care of by <em>contrastive why-questions</em> which compare the event to be explained to a reference case (particular instance or general case). In this regard, <a href="https://www.researchgate.net/publication/232592695_The_problem_of_causal_selection">Hesslow</a> states (bold is mine):</p>
-<blockquote>
-<p>Many of the selection criteria listed in Section 3 can be construed as the result of <strong>choosing different objects of comparison or reference classes</strong>. Let us consider again the fire in the barn, and let us suppose that we have in the back of our minds the picture of a normal barn. (...) the normal barn has not caught fire, it follows that an explanatorily relevant condition for this barn's catching fire must be abnormal. Thus, selection of <strong>abnormal conditions</strong> can be viewed as the result of comparing the explanandum object with a normal object.</p>
-</blockquote>
-<p>And also most other causal selections are contained:</p>
-<blockquote>
-<p>(...) the difference between this barn now and this barn yesterday, i.e. we would be selecting a <strong>precipitating</strong> cause [proximal in the list above]. Selection of the <strong>unexpected</strong> may be viewed as the result of explaining the difference between an expected and an actual outcome. Selection according to <strong>responsibility</strong> follows from a comparison between actual and morally ideal behaviour. Selection of conditions which cause a <strong>deviation from a theoretical ideal</strong> involves a comparison between an actual and a theoretically ideal situation, and so on (cf. Hesslow, 1983).</p>
-</blockquote>
-<p>Here is yet another illustration by Hesslow, of how contrasts cases narrow down possible causes:</p>
-<blockquote>
-<p>For instance, if we want to explain why the fly Ml has shorter wings than Nl, then the temperature in which the flies were raised is explanatorily irrelevant, since the temperature was the same in both cases. The mutated gene on the other hand was present in one case and absent in the other.It is, therefore, explanatorily relevant.</p>
-</blockquote>
-<h2 id="causal-explanations"><a class="header" href="#causal-explanations">Causal Explanations</a></h2>
-<p>Machine Learning Models are often doing correlation then the reasoning may use counterfactual explanations, but no causation.</p>
-<p>However, building models where we have causal variables may be of interest and it's done in certain cases.</p>
-<p><a href="https://dl.acm.org/doi/10.1145/3287560.3287574">Explaining Explanations in AI</a> states:</p>
-<blockquote>
-<p>In short, contrastive theories argue that causal explanations inevitably involve appeal to a counterfactual case, be it a cause or event, which did not occur. A canonical example is provided by Lipton Lipton (1990): "To explain why P rather than Q, we must cite a causal difference between P and not-Q, consisting of a cause of P and the absence of a corresponding event in the history of not-Q".</p>
-</blockquote>
-<p>However, it doesn't seem that all causal explanations involve counterfactuals (nor all counterfactuals need to be causal). <sup class="footnote-reference" id="fr-funny-1"><a href="#footnote-funny">1</a></sup></p>
-<p><em>Why-questions</em> asking for a cause (causal explanation) can be answered via causal-counterfactual explanations.
-Counterfactual explanations don't use a hypothesised causal graph, so they aren't causal explanations (don't do causal attribution). In their own words:</p>
-<blockquote>
-<p>In any case, our approach does not rely on knowledge of the causal structure of the world, (...)</p>
-</blockquote>
-<p>Pearl has a "Ladder of Causation" for causal attribution (assigning causes):</p>
+<p>This one could be called <strong>Alternative Sources Equal Outcome</strong>.</p>
+<pre class="mermaid">flowchart TB
+subgraph "Change X to X' expect same Y"
+X--&gt;Y
+X' --&gt; Y
+end
+</pre>
+
+<h2 id="summary-of-the-views"><a class="header" href="#summary-of-the-views">Summary of the Views</a></h2>
 <ol>
-<li>Association / correlation: can't assign causes,</li>
-<li>Interventions: experiments where <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span> is a cause if  <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mord">∣</span><span class="mord mathnormal">d</span><span class="mord mathnormal">o</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">))</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mclose">)</span></span></span></span> (other variables remain constant) i.e. <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span> increases the probability of the outcome; also observations in double blind, randomised controlled trials (RCTs),</li>
-<li>Cause-finding Counterfactuals: require that we have a causal graph.</li>
+<li><strong>Why-questions</strong> (Relate to Alternative Outcomes) ask for the source that <em>led to</em> the current state (and may use a reference state or contrast); the unknown is the cause (or source),</li>
+<li><strong>What-if questions</strong> (Alternative Sources) ask for the outcome <em>after changing</em> the initial state; the unknown is the effect (or outcome),</li>
+<li><strong>Counterfactual Explanations</strong> (Alternative Sources and Outcomes, next section): asks for the smallest change to X (~X) leading not to Y but to Y'; the unknown is the necessary change in X.</li>
 </ol>
+<!-- ### All Diagrams -->
+<!---->
+<!-- ```mermaid -->
+<!-- flowchart TB -->
+<!-- subgraph "Why Y rather than Y'?" -->
+<!-- A["P1,Q,R,..."]->B["Y"] -->
+<!-- C["P2,Q,R,..."]->D["Y'"] -->
+<!-- end -->
+<!-- subgraph "What if X' rathen than X?" -->
+<!-- X->Y -->
+<!-- X'["X'"]->Z["?"] -->
+<!-- end -->
+<!---->
+<!-- subgraph "Smallest change in X to change Y to Y'?" -->
+<!-- subgraph W[Initial] -->
+<!-- direction LR -->
+<!-- L["X"]->M["Y"] -->
+<!-- end -->
+<!-- subgraph Q["Changes To"] -->
+<!-- direction LR -->
+<!-- L'["~X"]->M'["Y'"] -->
+<!-- end -->
+<!-- W -> Q -->
+<!-- end -->
+<!-- ``` -->
+<hr><details>
+<summary>Is causal attribution necessary for explanations? (optional, tap or click to open)</summary>
+<!-- Unless the model embodies a causal graph based on the real world inferring from the model's behaviour a cause in the real world would be incorrect. And even if it does model the causal structure of the world, we still need to test the inference. -->
+<hr>
+<p>Let's consider a few explananda (and focus on the last two):</p>
+<ul>
+<li>Actions of a character in a story,</li>
+<li>Human actions and events in the physical world rather than simulated.</li>
+<li>An output of a digital simulation based off a causal graph,
+<ul>
+<li>We can do causal inference, as a hypothesis to be tested (or trusted).</li>
+</ul>
+</li>
+<li>An output of a digital simulation not based off a causal graph,
+<ul>
+<li>e.g. correlation models, here we can't make inferences about the causal structure of the world, but we can certainly make inferences about the model and about the world, such as with counterfactual explanations.</li>
+</ul>
+</li>
+</ul>
+<p>We can also make the digital model itself an object of explanation (explanandum), and besides Counterfactual Explanations we can ask why (or whether) the model learnt something, about its internal structures or even the etiology of the model (e.g. what data it has been trained on).</p>
+<p>For "human actions and events" this isn't simple either, for example:</p>
+<ul>
+<li>Human actions may be based on an explanatory framework such as the character of a person and theory of mind (attributes that are hard to point at in narrower ways),</li>
+<li>Human actions and events may be based on a mechanical framework and causes,</li>
+<li>Or even within some other framework.</li>
+</ul>
+<p>There are also in-between examples such as classifying an object: "Why are spiders arthropods rather than insects?" The answer isn't a causal mechanism, but we can make a counterfactual with it, the question is clear and can be answered. So in this case I would argue that not all explanations require causal attribution.</p>
+<!-- In my current view, this means that it's best to consider explanations independently of a notion of physical cause. Rather, explanations provide _understanding_ in responses to why questions (explicit or implicit), and usually use a contrast. -->
+<!---->
+<!-- But the notion of cause may be not totally aligned with _explanations_ unless we explicitly include one. -->
+<p>The problem can become quite complex. In most cases though, we will be able to tell what is going on, and the strategies described here will still generally apply.</p>
+<!-- (we can consider even more cases), in fact her group published ["Machine Understanding"][mu] considering _understanding_ in different views. So, would the meaning fo a word explained by its evolution in time be considered an explanation? I would say so. -->
+</details>
+<hr><!-- Pearl has a "Ladder of Causation" for causal attribution (assigning causes): -->
+<!---->
+<!-- 1. Association / correlation: can't assign causes, -->
+<!-- 2. Interventions: experiments where <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span> is a cause if  <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mord">∣</span><span class="mord mathnormal">d</span><span class="mord mathnormal">o</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">))</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mclose">)</span></span></span></span> (other variables remain constant) i.e. <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span> increases the probability of the outcome; also observations in double blind, randomised controlled trials (RCTs), -->
+<!-- 3. Cause-finding Counterfactuals: require that we have a causal graph. -->
 <h2 id="social-process-communication"><a class="header" href="#social-process-communication">Social Process (Communication)</a></h2>
-<p>We have gone through the <em>cognitive process</em> and how contrastive questions can aid the generation and selection of a hypothesis or a cause.</p>
+<p>We have gone through the <em>cognitive process</em> and how contrastive questions (and related questions) can aid the generation and selection of a hypotheses or causes (real or virtual).</p>
 <p>The second process is that of communication. This isn't just the <em>transfer of knowledge</em>; in the best cases, it involves an exchange between the participants (explainer and explainee), as in a e.g. dialogue.</p>
 <p>The communication can be aided by the <a href="https://effectiviology.com/principles-of-effective-communication/">gricean maxims</a>: rules of <em>effective</em> communication.</p>
 <ul>
@@ -321,6 +442,20 @@ Counterfactual explanations don't use a hypothesised causal graph, so they aren'
 <p>How do people solve this problem? They determine what exact question the audience is interested in (McClure and Hilton 1998); they take into account what their audience member already knows (Slugoski et al. 1993); and they offer elements of explanations that build bridges between presumed knowledge and novel information (Korman and Malle 2016). In short, they offer explanations that generate coherence in a knowledge structure of old and new information (Thagard 1989).</p>
 </blockquote>
 <p><em>Contrastive explanations</em> can also take care of many of these aspects automatically, by selecting a contrast that is relevant or understood by the audience.</p>
+<h2 id="what-was-left-out"><a class="header" href="#what-was-left-out">What was left out</a></h2>
+<p>Our starting point was <em>causal hypotheses</em> and then expanded towards <em>virtual causes</em> and the <em>classification</em> of items.</p>
+<p>Some explanations don't use hypotheses; for example, the answer to how a task is performed or how to get somewhere.</p>
+<p>These cases could be included in a broader definition of explanations.</p>
+<p>The book "Why we ask why?" by Lombrozo (2026) states (with bold emphasis) that "<strong>Explanations are mental acts, not just facts</strong>". And it is worth mentioning some aspects influencing the mental act:</p>
+<ul>
+<li>A person's initial state of knowledge and beliefs,</li>
+<li>What the goals and stakes are,</li>
+<li>How exhaustive the search is,</li>
+<li>And so forth.</li>
+</ul>
+<p>Many of these aspects were not discussed, but are still interesting and real.</p>
+<!-- This below _is_ described -->
+<!-- - How the explanandum is constructed or defined, such as _in contrast to what_ it is explained; -->
 <hr><details>
 <summary>Sources</summary>
 <ol>
@@ -336,7 +471,7 @@ Counterfactual explanations don't use a hypothesised causal graph, so they aren'
 </ul>
 </li>
 <li><a href="https://aaai.org/papers/16009-16009-how-people-explain-action-and-autonomous-intelligent-systems-should-too/">How People Explain Action (and Autonomous Intelligent Systems Should Too)</a> (2017). Argues that Agents will necessarily have initiative, planning, decision making and people will regard them as intentional agents. They will explain them (and expect the system to do so) as if it were a human.</li>
-<li><a href="https://dl.acm.org/doi/10.1145/3287560.3287574">Explaining Explanations in AI</a> (2019), a fantastic paper, from the perspective of "explanation sciences" (philosophy, cognitive sciences, social sciences). Defines terms clearly (XAI, Explanation in XAI, Interpretability/Explainability), distinguishes the main areas (transparency and post hoc interpretability), and names important post-hoc methods.</li>
+<li><a href="https://dl.acm.org/doi/10.1145/3287560.3287574">Explaining Explanations in AI</a> (2019), a fantastic paper, from the perspective of "explanation sciences" (philosophy, cognitive sciences, social sciences). Defines terms clearly (XAI, Explanation in XAI, Interpretability/Explainability), distinguishes the main areas (transparency and post-hoc interpretability), and names important post-hoc methods.</li>
 <li><a href="https://heinonline.org/hol-cgi-bin/get_pdf.cgi?handle=hein.journals/hjlt31&amp;section=29c">Counterfactual explanations without opening the black box: Automated decisions and the GDPR</a> (2019) defines counterfactual explanations pretty clearly.</li>
 <li>Blog Posts: <a href="https://www.sei.cmu.edu/blog/what-is-explainable-ai/">What is Explainable AI?</a> (2022) and from <a href="https://www.sei.cmu.edu/blog/what-is-explainable-ai/">IBM</a>.</li>
 <li><a href="https://doi.org/10.24963/ijcai.2023/733">Good Explanations in Explainable Artificial Intelligence (XAI): Evidence from Human Explanatory Reasoning</a> (2023). This paper discusses certain aspects of human explanations and understanding. For example: the illusion of understanding, thinking fast (intuitive, heuristic) and slow (deliberate, methodical), and explanatory stances. It also discusses counterfactual and causal explanations.</li>
@@ -344,10 +479,42 @@ Counterfactual explanations don't use a hypothesised causal graph, so they aren'
 </details>
 <!-- Also, a very interesting experiment in terms of explainability was <https://distill.pub>. -->
 <!-- [XAI for whom]: http://arxiv.org/abs/2106.05568 -->
+<!-- -->
+<!---->
+<!-- > In short, contrastive theories argue that causal explanations inevitably involve appeal to a counterfactual case, be it a cause or event, which did not occur. A canonical example is provided by Lipton Lipton (1990): "To explain why P rather than Q, we must cite a causal difference between P and not-Q, consisting of a cause of P and the absence of a corresponding event in the history of not-Q". -->
+<!-- Also, not all causal explanations involve counterfactuals.[^funny] -->
+<!-- _Why-questions_ asking for a cause (causal explanation) can be answered via causal-counterfactual explanations. -->
+<!-- Counterfactual explanations don't use a hypothesised causal graph, so they aren't causal explanations (don't do causal attribution). In their own words: -->
+<!-- At the same time, this means that counterfactual explanations (that I called "alternative sources and outcomes") can be used to assign "virtual causes" rather than real, unless the model represents the real world via a causal graph. -->
+<!-- And this is because machine learning models are usually doing correlation, which is very useful for prediction. To do causal inference the model must be representing a causal graph that exists in the real world. -->
+<!-- "virtual causes", which are responsible for the output of a model (e.g. when we change the input and changes the output, or not causes when they don't), and real causes, related to virtual or actual causal models of the world. -->
+<!-- The paper on the [duality of models][bajorath] touches on this aspect, and how framing a model within a scientific framework (in particular causal theories), can be useful. -->
+<!-- classifies some of the selection criteria such as: proximal over distal events, abnormal or unexpected events over expected ones, and so forth. He then states (bold added): -->
+<!-- > Many of the selection criteria listed in Section 3 can be construed as the result of **choosing different objects of comparison or reference classes**. Let us consider again the fire in the barn, and let us suppose that we have in the back of our minds the picture of a normal barn. (...) the normal barn has not caught fire, it follows that an explanatorily relevant condition for this barn's catching fire must be abnormal. Thus, selection of **abnormal conditions** can be viewed as the result of comparing the explanandum object with a normal object. -->
+<!---->
+<!-- And continues: -->
+<!---->
+<!-- > (...) the difference between this barn now and this barn yesterday, i.e. we would be selecting a **precipitating** cause [proximal in the list above]. Selection of the **unexpected** may be viewed as the result of explaining the difference between an expected and an actual outcome. (...) -->
+<!---->
+<!-- Here is another illustration by Hesslow: -->
+<!---->
+<!-- > For instance, if we want to explain why the fly Ml has shorter wings than Nl, then the temperature in which the flies were raised is explanatorily irrelevant, since the temperature was the same in both cases. The mutated gene on the other hand was present in one case and absent in the other. It is, therefore, explanatorily relevant. -->
 <hr>
 <ol class="footnote-definition">
-<li id="footnote-funny">
-<p>As <a href="https://heinonline.org/hol-cgi-bin/get_pdf.cgi?handle=hein.journals/hjlt31&amp;section=29c">Counterfactuals Explanations Without Opening The Black Box</a> states: "For example, S could believe that a person is inherently more trustworthy (p) because they are a Capricorn (q)." <a href="#fr-funny-1">↩</a></p>
+<li id="footnote-lomb_hemp">
+<p>Their definitions are similar, but their conceptions are quite different. As a brief idea, Hempel considers that we are assigning phenomena to general laws, and then deducing it, or predicting a new case. <a href="#fr-lomb_hemp-1">↩</a></p>
+</li>
+<li id="footnote-miller_from_lombrozo">
+<p>From Lombrozo's work. <a href="#fr-miller_from_lombrozo-1">↩</a></p>
+</li>
+<li id="footnote-causal">
+<p>Here I am avoiding to say "causal hypotheses". For example, the section on "virtual causes" and classification argues that those involve explanations without physical causes. They are "causes" in the sense they can determine an output of a model, but will only be correlations (to the real world case) unless they are based on a physical causal graph. <a href="#fr-causal-1">↩</a></p>
+</li>
+<li id="footnote-attribution">
+<p>Attribution theory is about how people assign causes to events. <a href="#fr-attribution-1">↩</a></p>
+</li>
+<li id="footnote-mu">
+<p>An interesting overview of philosphical views on understanding, including a pluralist framerowk of understanding, and what counts as evidence of it, is given in <a href="https://www.cell.com/trends/cognitive-sciences/fulltext/S1364-6613(26)00077-X">Machine Understanding</a> (Lombrozo et. al., 2026). <a href="#fr-mu-1">↩</a></p>
 </li>
 </ol>
 

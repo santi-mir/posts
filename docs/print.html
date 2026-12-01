@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "dark";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-45147cd7.js";
+            window.path_to_searchindex_js = "searchindex-7fa372be.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-90c7a4fb.js"></script>
@@ -201,129 +201,250 @@
 </ul>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="explanation"><a class="header" href="#explanation">Explanation</a></h1>
-<p>This post describes what <em>explanations</em> are in the context of artificial intelligence.</p>
-<!-- In some papers _explainability_ and _interpretability_ are distinguished; in other papers, they are not. In this post, they are not, but _explainability_ is preferred. -->
+<p>This post is an introduction to explanations.</p>
 <hr>
-<h2 id="definitions"><a class="header" href="#definitions">Definitions</a></h2>
+<h2 id="what-is-an-explanation"><a class="header" href="#what-is-an-explanation">What is an explanation?</a></h2>
 <!-- They are more than the presentation of causes, though that is an essential aspect.  -->
-<p><em>What is an explanation?</em> Here is definition from "<a href="https://aaai.org/papers/16009-16009-how-people-explain-action-and-autonomous-intelligent-systems-should-too/">How People Explain Action (and Autonomous Intelligent Systems Should Too)</a>" (2017):</p>
+<p>In <a href="https://fitelson.org/woodward/hempel_oppenheim.pdf">Studies in The Logic of Explanation</a>, Hempel and Oppenheim (1948) give one definition of <em>explanation</em>:</p>
+<!-- I cut off this text to make it brief, but they compare it to a "mere description". -->
 <blockquote>
-<p>Explanation is arguably a three-value predicate: someone, a communicator, explains something to someone, an audience. The success of an explanation therefore depends on several critical audience factors—assumptions, knowledge, and interests that an audience has when decoding the explanation.</p>
+<p>To explain the phenomena in the world of our experience, to answer the question "why?" rather than only the question "what?", is one of the foremost objectives of rational enquiry (...)</p>
 </blockquote>
-<!-- That's a step forwards. But what is _explains_? -->
-<p><a href="https://dl.acm.org/doi/10.1145/3287560.3287574">Explaining Explanations in AI</a> also defines of explanations and explanation in AI:</p>
+<p><a href="https://aaai.org/papers/16009-16009-how-people-explain-action-and-autonomous-intelligent-systems-should-too/">How People Explain Action (...)</a> (Malle et. al., 2017) emphasises the social interaction involved in explanations:</p>
 <blockquote>
-<p>(...) "explanation" refers to numerous ways of exchanging information about a phenomenon, in this case the functionality of a model or the rationale and criteria for a decision, to different stakeholders (Lipton, 2016; Miller, 2017).</p>
+<p>Explanation is arguably a three-value predicate: someone, a communicator, explains something to someone, an audience.</p>
 </blockquote>
-<p>Inspired by <a href="https://doi.org/10.1016/j.artint.2018.07.007">Explanation in artificial intelligence: insights from the social sciences</a>, this post defines <em>explanation</em> as:</p>
+<p>More recently, in the book "Why we ask why?" (2026), Tania Lombrozo defines <em>explanation</em> in similar terms to Hempel and Oppenheim's<sup class="footnote-reference" id="fr-lomb_hemp-1"><a href="#footnote-lomb_hemp">1</a></sup> (using italics as the original quote does):</p>
 <blockquote>
-<p><strong>Explanation</strong></p>
-<p>A two-step process involving <code>1.</code> the generation of explanatory hypotheses (cognitive process) and <code>2.</code> the communication to an audience (social process) including ourselves. The steps may repeat indefinitely.</p>
+<p><em>Explanations are responses to actual or implied why- or how-questions that offer understanding about what's being explained</em>.</p>
 </blockquote>
-<p>Explaining can expose a lack (or illusion) of understanding; it can also show and improve understanding. Eventually, one hypothesis may be selected until it is either:</p>
+<p><a href="https://doi.org/10.1016/j.artint.2018.07.007">Explanation in artificial intelligence: insights from the social sciences</a> (2019), Miller proposes that explanation is both a process and a product.<sup class="footnote-reference" id="fr-miller_from_lombrozo-1"><a href="#footnote-miller_from_lombrozo">2</a></sup></p>
+<p>Inspired by those views, we specify the process of explaining as:</p>
+<ol>
+<li>There is a phenomenon to explain (explanandum),</li>
+<li>Hypotheses are generated and selected (cognitive process),</li>
+<li>Hypotheses and descriptions are communicated to an audience (social process).</li>
+</ol>
+<p>All or some of the above steps may repeat; for example, by refining the explanandum and re-evaluating the hypotheses. Eventually, one "best" explanation or hypothesis is <em>selected</em> until it is either:</p>
 <ul>
 <li>Contradicted by experience (falsified),</li>
 <li>Superseded by a simpler or more general one,</li>
-<li>Shown to be inconsistent with prior knowledge.</li>
+<li>Shown to be inconsistent with prior knowledge,  <!-- - False consequences, -->
+  <!-- - Fails to explain other cases, -->
+</li>
+<li>Other reasons.</li>
 </ul>
-<p>So the <em>cognitive process</em> involves the generation of hypotheses, theories and reasons, which in turn reflect our <em>understanding</em> about how something works.</p>
-<p>In the paper "<a href="https://www.cell.com/cell-reports-physical-science/fulltext/S2666-3864(25)00115-8">From scientific theory to duality of predictive artificial intelligence models</a>" it is stated, of <em>scientific understanding of a phenomenon</em> (references removed):</p>
+<p>The <em>product</em> view, on the other hand, is the resulting or distilled version of this process.</p>
+<hr><details>
+<summary>Scientific Explanation (optional section, click or tap to open)</summary>
+<p>Scientific explanation is a type of explanation, so it inherits all the characteristics mentioned earlier.</p>
+<p>What makes it <em>scientific</em> is a complex topic. On the whole, scientific explanations tend to be general, supported by large bodies of knowledge (including theories and laws), and the hypotheses (usually) need to be testable (falsifiable).</p>
+<p>This paper on the <a href="https://www.cell.com/cell-reports-physical-science/fulltext/S2666-3864(25)00115-8">duality of predictive models</a> describes what constitutes <em>scientific understanding</em> of a phenomenon (references removed) as:</p>
 <blockquote>
 <p>(...) if there is an underlying intelligible theory such that scientists can qualitatively comprehend the consequences of this theory without the need for quantitative analysis and exact calculations.</p>
 </blockquote>
-<!-- This "qualitative comprehension" seems (intuitively at least) to be related to causality (scientific?), but maybe also to familiarity with a reference case (everyday?). -->
-<!-- In the case of _AI-models_ (either approximations or the original ones) we may also require to know its assumptions (e.g. is it causal or correlative?), domain of applicability, accuracy and other model characteristics. -->
-<h2 id="contrastive-questions-and-explanations"><a class="header" href="#contrastive-questions-and-explanations">Contrastive Questions (and Explanations)</a></h2>
-<!-- Contrastive and counterfactual explanations are related. -->
-<p><a href="http://arxiv.org/abs/1712.00547">Miller et al.,</a> define contrastive questions as:</p>
+</details>
+<hr>
+<p>Let's now dive into the first of the two process involved in an explanation.</p>
+<h2 id="the-cognitive-process"><a class="header" href="#the-cognitive-process">The Cognitive Process</a></h2>
+<!-- The first part of the process of explaining is the cognitive process. -->
+<p>In the earlier definition by Lombrozo, a word stands out: <em>understanding</em>. She adds:</p>
+<blockquote>
+<p>For an explanation to successfully generate understanding, its recipient has to do some work to connect the dots between the explanation and what's being explained.</p>
+</blockquote>
+<p>And then includes an important characteristic:</p>
+<blockquote>
+<p>This is what we demand of explanations: that they give us understanding by identifying what differentiates what we are trying to explain (...) from some contrastive alternative (...)</p>
+</blockquote>
+<p>In summary, the cognitive process aims to produce <em>understanding</em> by "connecting the dots" or generating hypotheses against a contrasting case (which can be implicit).<sup class="footnote-reference" id="fr-causal-1"><a href="#footnote-causal">3</a></sup></p>
+<p>Let's now expand on contrastive questions and explanations.</p>
+<h3 id="alternative-outcomes-contrastive-questions"><a class="header" href="#alternative-outcomes-contrastive-questions">Alternative Outcomes (Contrastive Questions)</a></h3>
+<p><a href="http://arxiv.org/abs/1712.00547">Miller et. al.</a> state that assigning causes is "<em>necessary to provide explanations</em>"<sup class="footnote-reference" id="fr-attribution-1"><a href="#footnote-attribution">4</a></sup>.</p>
+<p>And rather than <em>complete</em> causal chains, humans tend to <em>select</em> or prioritise some causes over others. Choosing a reference case can help with this task, as <a href="https://www.researchgate.net/publication/232592695_The_problem_of_causal_selection">Hesslow</a> argues:</p>
+<blockquote>
+<p>What I want to suggest, then, is that the explanandum should be construed as a relation which involves three things: an <em>object a</em>, an <em>object of comparison b</em> and an <em>explanandum property E</em> which a has and b does not have.</p>
+</blockquote>
+<p>The book "Why we ask why?" states a similar idea:</p>
+<blockquote>
+<p>This is what we demand of explanations: that they give us understanding by identifying what differentiates what we are trying to explain (...) from some contrastive alternative (...)</p>
+</blockquote>
+<p>And also <a href="http://arxiv.org/abs/1712.00547">Miller et. al.</a>:</p>
 <blockquote>
 <p>Perhaps the most important result from this work is that explanations are <em>contrastive</em>; or more accurately, <em>why–questions</em> are contrastive. That is, <em>why–questions</em> are of the form "<em>Why P rather than Q?</em>", where <em>P</em> is the <em>fact</em> that requires explanation, and <em>Q</em> is some <em>foil</em> case that was expected.</p>
 </blockquote>
-<!-- > [!NOTE] -->
-<!-- > (Not sure of this...) -->
-<!-- > This is also how we can define a counterfactual question, so at a rough level contrastive and counterfactual questions (and explanations) are the same. -->
-<p>They argue that <em>all</em> why-questions are contrastive, since even those without explicit contrast such as "Why P?" still have an implicit one.</p>
-<p>If we can find a useful <em>foil</em>, then answering the question is easier, as we only need to focus on the differences between these two cases to generate a contrastive explanation.</p>
-<!-- Everyday explanations tend to be _contrastive_. Comparing reduces ts complexity by focusing on differences that matter, that the explainee may ignore. -->
-<h3 id="counterfactuals"><a class="header" href="#counterfactuals">Counterfactuals</a></h3>
-<p>Notice how "<em>What would have happened if ...</em>" is exactly a counterfactual, and "<em>Why P rather than Q?</em>" involves an alternative fact: counterfactuals are useful for providing causal explanations. However, not all causal explanations require counterfactuals (this is rung 3 of Judea Pearl's <em>Ladder of Causation</em>)</p>
-<p>For <em>scientific</em> explanation, this is more rigorous and there are also other mechanisms (e.g. Pearl's Ladder of Causation).</p>
-<!-- However, this isn't entirely correct or complete: we don't only explain by assigning _causes_ in a rigorous way, but we use that form "a cause" for things we know are probably just correlated, but can't quite point at a causal mechanism. -->
-<p>If we have a mathematical model, we attribute as "cause" of an output, a certain input or feature value; but in that case, it's not the cause for the real world event but for the model's output. Whether it accurately models the real world or not, is a different question.</p>
-<p>On choosing relevant counterfactuals (or foils), the paper "<a href="https://heinonline.org/hol-cgi-bin/get_pdf.cgi?handle=hein.journals/hjlt31&amp;section=29c">Counterfactual explanations without opening the black box (...)</a>" requires the counterfactual to be <em>a close, possible world</em>:</p>
+<p>In the case of "Why P?" questions there is usually an <em>implicit</em> foil; Miller gives an example of this case:</p>
+<blockquote>
+<p>(...) "Why did Mr. Jones open the window?" with the response "Because he was hot" is not useful if the implied foil is Mr. Jones turning on the air conditioner, as this explains both the fact and the foil; or if the implied foil was why Ms. Smith, who was sitting closer to the window, did not open it instead, as the cited cause does not refer to a cause of Ms. Smith's lack of action.</p>
+</blockquote>
+<p>In summary, comparison is a way to subtract similarities and focus on the differences, which ideally will be explanatory. This is why explanations are considered <em>contrastive</em>.</p>
+<p>We can aggregate these concepts into a diagram:</p>
+<pre class="mermaid">flowchart TB
+subgraph "Why Y1 rather than Y2?"
+A["P1,Q,R,..."]--&gt;B["Y1"]
+C["P2,Q,R,..."]--&gt;D["Y2"]
+end
+
+subgraph "Why Y1?"
+X["P,Q,R,..."]--&gt;Y["Y1"]
+end
+</pre>
+
+<p>As a hypothetical example consider "Y1 = It snows." when P = P1 and "Y2 = It rains." when P = P2. So we ask: Why did it snow rather than rain? Because P's value was P1 (had it been P2 it would have rained instead).</p>
+<blockquote class="blockquote-tag blockquote-tag-important">
+<p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p>
+<p>By cancelling causes leading to both outcomes (or similarities) and focusing on the differences, contrasts simplify explanation generation.</p>
+</blockquote>
+<h4 id="the-case-of-not-a"><a class="header" href="#the-case-of-not-a">The case of "Not A"</a></h4>
+<p>When we ask "<em>Why did it rain today?</em>", then assuming the foil "not rain" isn't very helpful. We would be inspecting all the causes leading to "rain".</p>
+<p>If instead we ask <em>Why did it rain rather than hail?</em> then at least many necessary causes are shared, and don't need consideration (only the differences do).</p>
+<h4 id="causal-graphs"><a class="header" href="#causal-graphs">Causal Graphs</a></h4>
+<!-- Aspects of graphs: root simplicity (n root nodes), node breadth (n connections of a node)... -->
+<p>The graph shown earlier is a simple causal graph, a topic which will soon be expanded (not in this post).</p>
+<p>We have mentioned that understading is related to "connecting the dots", "hypothesis generation" and philosophers usually take it as <em>how things hang together</em> or how they are related.<sup class="footnote-reference" id="fr-mu-1"><a href="#footnote-mu">5</a></sup></p>
+<p>Most of these ideas of <em>understanding</em> can be seen as variations on the more formal idea of a causal graph (or just graphs when they aren't causal such as under classification).</p>
+<p>Or less confidently, the building of the graphs seems (one way) to get understanding, and what allows us to predict and reuse our gained understanding.</p>
+<!-- Causes far in a causal graph usually require so we need more "dots", until the relationship becomes mechanistically clear.) -->
+<h4 id="the-challenge-that-remains"><a class="header" href="#the-challenge-that-remains">The challenge that remains</a></h4>
+<p>However, selecting a useful reference case (or foil), one that isolates the relevant causes, is far from trivial. As <a href="https://dl.acm.org/doi/10.1145/3287560.3287574">Explaining Explanations in AI</a> states:</p>
+<blockquote>
+<p>However, choosing a relevant set of cases or events against which contrastive explanations are provided is not a straightforward challenge. (...)</p>
+</blockquote>
+<p>Often multiple foils may be proposed, leading to different explanations.</p>
+<hr><details>
+<summary>Aside on Counterfactuals (optional section, click or tap to open)</summary>
+<h3 id="the-idea-of-counterfactuals"><a class="header" href="#the-idea-of-counterfactuals">The Idea of Counterfactuals</a></h3>
+<!-- We have considered that causes are necessary for explanations, and how foils can help us answer  -->
+<!-- When asking "Why P rather than Q?" the foil is a counterfactual,  -->
+<p><em>Counterfactual</em> is a general term that means <em>contrary to the facts</em>.</p>
+<p>Counterfactuals <em>aren't restricted to</em> causal inference (c.f. <a href="#alternative-sources-and-outcomes-counterfactual-explanations">"Counterfactual Explanations"</a>), but they <em>can be used to</em> define causes, as we do next.</p>
+<p>Consider two events: A and B. Consider also that, had A not happened first, B wouldn't have happened next. We conclude that A is the cause of B (via a counterfactual view of causes).</p>
+<p>This definition doesn't imply we must know <em>how</em> A leads to B. It is a <em>cause</em> if it solves the counterfactual.</p>
+<p><em>How do counterfactuals relate to contrastive explanations?</em> They relate in two ways:</p>
+<ol>
+<li>Because the <em>foil</em> itself is a counterfactual,</li>
+<li>Because we are inferring a cause; that is, an answer to our question would imply the counterfactual "Had X (the cause) not happened P wouldn't have happened but Q would."</li>
+</ol>
+<p>We have argued that the cognitive process (of an explanation) often involves (and benefits from) using contrastive questions such as: "Why P rather than Q?". Contrastive questions aim to spotlight some event that leads to P and to "not Q".</p>
+<p>Next, we will continue to explore contrastive explanations but change the question slightly.</p>
+</details>
+<hr>
+<h3 id="alternative-sources-what-if-"><a class="header" href="#alternative-sources-what-if-">Alternative Sources (What if ...?)</a></h3>
+<p>What-if questions (or Alternative Sources) ask what would be the outcome <em>after changing</em> the initial state; the unknown is the effect or outcome.</p>
+<p>They ask: "What would happen with the outcome if we change the input (or source)?"</p>
+<p>It may involve changing an existing cause, or appending a new one. For example: What if we add water to the lit fire?</p>
+<p>Visually:</p>
+<pre class="mermaid">flowchart TB
+subgraph "What if X' rather than X?"
+X--&gt;Y
+X'["X'"]--&gt;Z["?"]
+end
+</pre>
+
+<h3 id="alternative-sources-and-outcomes-counterfactual-explanations"><a class="header" href="#alternative-sources-and-outcomes-counterfactual-explanations">Alternative Sources and Outcomes (Counterfactual Explanations)</a></h3>
+<p><a href="https://heinonline.org/hol-cgi-bin/get_pdf.cgi?handle=hein.journals/hjlt31&amp;section=29c">Counterfactual explanations without opening the black box (...)</a> defines "Counterfactual Explanations" as:</p>
 <blockquote>
 <p>We define Counterfactual Explanations as statements taking the form: Score p was returned because variables V had values (v1, v2,...) associated with them. If V instead had values (v1', v2',...), and all other variables had remained constant, score p' would have been returned.</p>
 <p>While many such explanations are possible, an ideal counterfactual explanation would alter values as little as possible and represent a closest world under which score p' is returned instead of p. The notion of a "closest possible world" is thus implicit in our definition.</p>
 </blockquote>
-<!-- But in fact, we can't know in advance which metric to use.-->
-<p>Another kind of counterfactual seeks for the output to remain the same rather than to change (for fairness purposes), as they state:</p>
+<p>So instead of the question "<em>Why P rather than Q?</em>" we ask "<em>What minimal changes (to the inputs) take us from P to P' (or Q)?</em>".</p>
+<!-- But we can't know in advance which metric to use.-->
+<pre class="mermaid">flowchart TB
+subgraph "Smallest X to X' shift to change Y to Y'?"
+subgraph W[Initial]
+direction LR
+X--&gt;Y
+end
+subgraph Q["Changes To"]
+direction LR
+X'["~X"]--&gt;Z["Y'"]
+end
+W --&gt; Q
+end
+</pre>
+
+<p>Another kind of counterfactual seeks for the output to remain the same rather than to change (for fairness purposes), they state:</p>
 <blockquote>
 <p>Kusner et al.58 consider counterfactuals where the subject belongs to a different race or sex, and require that the decision made remain the same under such a counterfactual for it to be considered fair. In contrast, we consider counterfactuals in which the decision differs from its current state.</p>
 </blockquote>
-<p>Often, multiple counterfactual explanations may be preferred, so that the subject can choose the optimal one.</p>
-<p><em>How do we give an explanatory hypothesis based on counterfactuals?</em> If the cause "X" leads to both P and Q, then it can't explain why only one occurred. So we want a case where P needs "X" to have happened, while "not X" is required for Q.</p>
-<p>The paper <a href="http://arxiv.org/abs/1712.00547">Beware of Inmates Running the Asylum</a> has an interesting example:</p>
-<blockquote>
-<p>(...) "Why did Mr. Jones open the window?" with the response "Because he was hot" is not useful if the implied foil is Mr. Jones turning on the air conditioner, as this explains both the fact and the foil; or if the implied foil was why Ms. Smith, who was sitting closer to the window, did not open it instead, as the cited cause does not refer to a cause of Ms. Smith's lack of action.</p>
-</blockquote>
-<!-- The _foil_ focuses the explanation on "What leads to P and not to Q". Similarly it ignores what leads to both. This is usually easier to explain than the standalone fact P. -->
-<!-- , and can also reduce confusion. -->
-<h2 id="attribution-theory"><a class="header" href="#attribution-theory">Attribution Theory</a></h2>
-<p>Attribution theory is about how people assign causes to events. Assigning causes is <a href="http://arxiv.org/abs/1712.00547">Miller et. al.</a> "<em>necessary to provide explanations</em>".</p>
-<p>They distinguish <em>social</em> from <em>general</em> causal attribution. For the <em>general</em> case, they state (references removed):</p>
-<blockquote>
-<p>Research on how people connect causes shows that they do so by undertaking a mental simulation of <em>what would have happened</em> had some other event turned out differently.</p>
-</blockquote>
-<p>It's similar for social attribution, but uses a belief, desires, intents and traits (of people) as causes.</p>
-<p>Importantly, when there are many variables, the combinatoric is large, and this would be unfeasible, so people must select a few counterfactuals to simulate, giving rise to the <em>causal selection</em> problem. They add:</p>
-<blockquote>
-<p>However, simulating an entire causal chain is infeasible in most cases, so cognitive scientists and social psychologists have studied how people decide which events to 'undo' (the counterfactuals) to determine cause. For example, people tend to undo more proximal causes over more distal causes [Miller and Gunasegaram, 1990], abnormal events over normal events [Kahneman and Tversky, 1982], and events that are considered more 'controllable' [Girotto et al., 1991].</p>
-</blockquote>
-<h2 id="more-on-contrastive-questions-and-explanations"><a class="header" href="#more-on-contrastive-questions-and-explanations">More on Contrastive Questions (and Explanations)</a></h2>
-<p><a href="https://www.researchgate.net/publication/232592695_The_problem_of_causal_selection">Hesslow</a> states:</p>
-<blockquote>
-<p>What I want to suggest, then, is that the explanandum should be construed as a relation which involves three things: an <em>object a</em>, an <em>object of comparison b</em> and an <em>explanandum property E</em> which a has and b does not have.</p>
-</blockquote>
-<p>The complexity, of course, lies on formulating a question that makes the important difference with a reference case obvious.</p>
-<p>In many cases, the complexity is finding a good, relevant foil. As <a href="https://dl.acm.org/doi/10.1145/3287560.3287574">Explaining Explanations in AI</a> states:</p>
-<blockquote>
-<p>However, choosing a relevant set of cases or events against which contrastive explanations are provided is not a straightforward challenge. The way in which information is transferred has a substantial impact on the quality and psychological acceptability of explanations (Hilton, 1990).</p>
-</blockquote>
-<p>The last sentence is related to the social process of explaining, which we describe in this post (<em>relevance</em> from Gricean Maxims).</p>
-<p>Researchers have pointed out many heuristics used by humans to favour some candidate causes (causal hypotheses) over others: proximal over distal events (in the causal chain of events); abnormal or unexpected events; controllable events, deviation from theoretical ideals, model, predictive power, responsibility, and so forth.</p>
-<p>But those are taken care of by <em>contrastive why-questions</em> which compare the event to be explained to a reference case (particular instance or general case). In this regard, <a href="https://www.researchgate.net/publication/232592695_The_problem_of_causal_selection">Hesslow</a> states (bold is mine):</p>
-<blockquote>
-<p>Many of the selection criteria listed in Section 3 can be construed as the result of <strong>choosing different objects of comparison or reference classes</strong>. Let us consider again the fire in the barn, and let us suppose that we have in the back of our minds the picture of a normal barn. (...) the normal barn has not caught fire, it follows that an explanatorily relevant condition for this barn's catching fire must be abnormal. Thus, selection of <strong>abnormal conditions</strong> can be viewed as the result of comparing the explanandum object with a normal object.</p>
-</blockquote>
-<p>And also most other causal selections are contained:</p>
-<blockquote>
-<p>(...) the difference between this barn now and this barn yesterday, i.e. we would be selecting a <strong>precipitating</strong> cause [proximal in the list above]. Selection of the <strong>unexpected</strong> may be viewed as the result of explaining the difference between an expected and an actual outcome. Selection according to <strong>responsibility</strong> follows from a comparison between actual and morally ideal behaviour. Selection of conditions which cause a <strong>deviation from a theoretical ideal</strong> involves a comparison between an actual and a theoretically ideal situation, and so on (cf. Hesslow, 1983).</p>
-</blockquote>
-<p>Here is yet another illustration by Hesslow, of how contrasts cases narrow down possible causes:</p>
-<blockquote>
-<p>For instance, if we want to explain why the fly Ml has shorter wings than Nl, then the temperature in which the flies were raised is explanatorily irrelevant, since the temperature was the same in both cases. The mutated gene on the other hand was present in one case and absent in the other.It is, therefore, explanatorily relevant.</p>
-</blockquote>
-<h2 id="causal-explanations"><a class="header" href="#causal-explanations">Causal Explanations</a></h2>
-<p>Machine Learning Models are often doing correlation then the reasoning may use counterfactual explanations, but no causation.</p>
-<p>However, building models where we have causal variables may be of interest and it's done in certain cases.</p>
-<p><a href="https://dl.acm.org/doi/10.1145/3287560.3287574">Explaining Explanations in AI</a> states:</p>
-<blockquote>
-<p>In short, contrastive theories argue that causal explanations inevitably involve appeal to a counterfactual case, be it a cause or event, which did not occur. A canonical example is provided by Lipton Lipton (1990): "To explain why P rather than Q, we must cite a causal difference between P and not-Q, consisting of a cause of P and the absence of a corresponding event in the history of not-Q".</p>
-</blockquote>
-<p>However, it doesn't seem that all causal explanations involve counterfactuals (nor all counterfactuals need to be causal). <sup class="footnote-reference" id="fr-funny-1"><a href="#footnote-funny">1</a></sup></p>
-<p><em>Why-questions</em> asking for a cause (causal explanation) can be answered via causal-counterfactual explanations.
-Counterfactual explanations don't use a hypothesised causal graph, so they aren't causal explanations (don't do causal attribution). In their own words:</p>
-<blockquote>
-<p>In any case, our approach does not rely on knowledge of the causal structure of the world, (...)</p>
-</blockquote>
-<p>Pearl has a "Ladder of Causation" for causal attribution (assigning causes):</p>
+<p>This one could be called <strong>Alternative Sources Equal Outcome</strong>.</p>
+<pre class="mermaid">flowchart TB
+subgraph "Change X to X' expect same Y"
+X--&gt;Y
+X' --&gt; Y
+end
+</pre>
+
+<h2 id="summary-of-the-views"><a class="header" href="#summary-of-the-views">Summary of the Views</a></h2>
 <ol>
-<li>Association / correlation: can't assign causes,</li>
-<li>Interventions: experiments where <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span> is a cause if  <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mord">∣</span><span class="mord mathnormal">d</span><span class="mord mathnormal">o</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">))</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mclose">)</span></span></span></span> (other variables remain constant) i.e. <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span> increases the probability of the outcome; also observations in double blind, randomised controlled trials (RCTs),</li>
-<li>Cause-finding Counterfactuals: require that we have a causal graph.</li>
+<li><strong>Why-questions</strong> (Relate to Alternative Outcomes) ask for the source that <em>led to</em> the current state (and may use a reference state or contrast); the unknown is the cause (or source),</li>
+<li><strong>What-if questions</strong> (Alternative Sources) ask for the outcome <em>after changing</em> the initial state; the unknown is the effect (or outcome),</li>
+<li><strong>Counterfactual Explanations</strong> (Alternative Sources and Outcomes, next section): asks for the smallest change to X (~X) leading not to Y but to Y'; the unknown is the necessary change in X.</li>
 </ol>
+<!-- ### All Diagrams -->
+<!---->
+<!-- ```mermaid -->
+<!-- flowchart TB -->
+<!-- subgraph "Why Y rather than Y'?" -->
+<!-- A["P1,Q,R,..."]->B["Y"] -->
+<!-- C["P2,Q,R,..."]->D["Y'"] -->
+<!-- end -->
+<!-- subgraph "What if X' rathen than X?" -->
+<!-- X->Y -->
+<!-- X'["X'"]->Z["?"] -->
+<!-- end -->
+<!---->
+<!-- subgraph "Smallest change in X to change Y to Y'?" -->
+<!-- subgraph W[Initial] -->
+<!-- direction LR -->
+<!-- L["X"]->M["Y"] -->
+<!-- end -->
+<!-- subgraph Q["Changes To"] -->
+<!-- direction LR -->
+<!-- L'["~X"]->M'["Y'"] -->
+<!-- end -->
+<!-- W -> Q -->
+<!-- end -->
+<!-- ``` -->
+<hr><details>
+<summary>Is causal attribution necessary for explanations? (optional, tap or click to open)</summary>
+<!-- Unless the model embodies a causal graph based on the real world inferring from the model's behaviour a cause in the real world would be incorrect. And even if it does model the causal structure of the world, we still need to test the inference. -->
+<hr>
+<p>Let's consider a few explananda (and focus on the last two):</p>
+<ul>
+<li>Actions of a character in a story,</li>
+<li>Human actions and events in the physical world rather than simulated.</li>
+<li>An output of a digital simulation based off a causal graph,
+<ul>
+<li>We can do causal inference, as a hypothesis to be tested (or trusted).</li>
+</ul>
+</li>
+<li>An output of a digital simulation not based off a causal graph,
+<ul>
+<li>e.g. correlation models, here we can't make inferences about the causal structure of the world, but we can certainly make inferences about the model and about the world, such as with counterfactual explanations.</li>
+</ul>
+</li>
+</ul>
+<p>We can also make the digital model itself an object of explanation (explanandum), and besides Counterfactual Explanations we can ask why (or whether) the model learnt something, about its internal structures or even the etiology of the model (e.g. what data it has been trained on).</p>
+<p>For "human actions and events" this isn't simple either, for example:</p>
+<ul>
+<li>Human actions may be based on an explanatory framework such as the character of a person and theory of mind (attributes that are hard to point at in narrower ways),</li>
+<li>Human actions and events may be based on a mechanical framework and causes,</li>
+<li>Or even within some other framework.</li>
+</ul>
+<p>There are also in-between examples such as classifying an object: "Why are spiders arthropods rather than insects?" The answer isn't a causal mechanism, but we can make a counterfactual with it, the question is clear and can be answered. So in this case I would argue that not all explanations require causal attribution.</p>
+<!-- In my current view, this means that it's best to consider explanations independently of a notion of physical cause. Rather, explanations provide _understanding_ in responses to why questions (explicit or implicit), and usually use a contrast. -->
+<!---->
+<!-- But the notion of cause may be not totally aligned with _explanations_ unless we explicitly include one. -->
+<p>The problem can become quite complex. In most cases though, we will be able to tell what is going on, and the strategies described here will still generally apply.</p>
+<!-- (we can consider even more cases), in fact her group published ["Machine Understanding"][mu] considering _understanding_ in different views. So, would the meaning fo a word explained by its evolution in time be considered an explanation? I would say so. -->
+</details>
+<hr><!-- Pearl has a "Ladder of Causation" for causal attribution (assigning causes): -->
+<!---->
+<!-- 1. Association / correlation: can't assign causes, -->
+<!-- 2. Interventions: experiments where <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span> is a cause if  <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mord">∣</span><span class="mord mathnormal">d</span><span class="mord mathnormal">o</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">))</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mclose">)</span></span></span></span> (other variables remain constant) i.e. <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span> increases the probability of the outcome; also observations in double blind, randomised controlled trials (RCTs), -->
+<!-- 3. Cause-finding Counterfactuals: require that we have a causal graph. -->
 <h2 id="social-process-communication"><a class="header" href="#social-process-communication">Social Process (Communication)</a></h2>
-<p>We have gone through the <em>cognitive process</em> and how contrastive questions can aid the generation and selection of a hypothesis or a cause.</p>
+<p>We have gone through the <em>cognitive process</em> and how contrastive questions (and related questions) can aid the generation and selection of a hypotheses or causes (real or virtual).</p>
 <p>The second process is that of communication. This isn't just the <em>transfer of knowledge</em>; in the best cases, it involves an exchange between the participants (explainer and explainee), as in a e.g. dialogue.</p>
 <p>The communication can be aided by the <a href="https://effectiviology.com/principles-of-effective-communication/">gricean maxims</a>: rules of <em>effective</em> communication.</p>
 <ul>
@@ -342,6 +463,20 @@ Counterfactual explanations don't use a hypothesised causal graph, so they aren'
 <p>How do people solve this problem? They determine what exact question the audience is interested in (McClure and Hilton 1998); they take into account what their audience member already knows (Slugoski et al. 1993); and they offer elements of explanations that build bridges between presumed knowledge and novel information (Korman and Malle 2016). In short, they offer explanations that generate coherence in a knowledge structure of old and new information (Thagard 1989).</p>
 </blockquote>
 <p><em>Contrastive explanations</em> can also take care of many of these aspects automatically, by selecting a contrast that is relevant or understood by the audience.</p>
+<h2 id="what-was-left-out"><a class="header" href="#what-was-left-out">What was left out</a></h2>
+<p>Our starting point was <em>causal hypotheses</em> and then expanded towards <em>virtual causes</em> and the <em>classification</em> of items.</p>
+<p>Some explanations don't use hypotheses; for example, the answer to how a task is performed or how to get somewhere.</p>
+<p>These cases could be included in a broader definition of explanations.</p>
+<p>The book "Why we ask why?" by Lombrozo (2026) states (with bold emphasis) that "<strong>Explanations are mental acts, not just facts</strong>". And it is worth mentioning some aspects influencing the mental act:</p>
+<ul>
+<li>A person's initial state of knowledge and beliefs,</li>
+<li>What the goals and stakes are,</li>
+<li>How exhaustive the search is,</li>
+<li>And so forth.</li>
+</ul>
+<p>Many of these aspects were not discussed, but are still interesting and real.</p>
+<!-- This below _is_ described -->
+<!-- - How the explanandum is constructed or defined, such as _in contrast to what_ it is explained; -->
 <hr><details>
 <summary>Sources</summary>
 <ol>
@@ -357,7 +492,7 @@ Counterfactual explanations don't use a hypothesised causal graph, so they aren'
 </ul>
 </li>
 <li><a href="https://aaai.org/papers/16009-16009-how-people-explain-action-and-autonomous-intelligent-systems-should-too/">How People Explain Action (and Autonomous Intelligent Systems Should Too)</a> (2017). Argues that Agents will necessarily have initiative, planning, decision making and people will regard them as intentional agents. They will explain them (and expect the system to do so) as if it were a human.</li>
-<li><a href="https://dl.acm.org/doi/10.1145/3287560.3287574">Explaining Explanations in AI</a> (2019), a fantastic paper, from the perspective of "explanation sciences" (philosophy, cognitive sciences, social sciences). Defines terms clearly (XAI, Explanation in XAI, Interpretability/Explainability), distinguishes the main areas (transparency and post hoc interpretability), and names important post-hoc methods.</li>
+<li><a href="https://dl.acm.org/doi/10.1145/3287560.3287574">Explaining Explanations in AI</a> (2019), a fantastic paper, from the perspective of "explanation sciences" (philosophy, cognitive sciences, social sciences). Defines terms clearly (XAI, Explanation in XAI, Interpretability/Explainability), distinguishes the main areas (transparency and post-hoc interpretability), and names important post-hoc methods.</li>
 <li><a href="https://heinonline.org/hol-cgi-bin/get_pdf.cgi?handle=hein.journals/hjlt31&amp;section=29c">Counterfactual explanations without opening the black box: Automated decisions and the GDPR</a> (2019) defines counterfactual explanations pretty clearly.</li>
 <li>Blog Posts: <a href="https://www.sei.cmu.edu/blog/what-is-explainable-ai/">What is Explainable AI?</a> (2022) and from <a href="https://www.sei.cmu.edu/blog/what-is-explainable-ai/">IBM</a>.</li>
 <li><a href="https://doi.org/10.24963/ijcai.2023/733">Good Explanations in Explainable Artificial Intelligence (XAI): Evidence from Human Explanatory Reasoning</a> (2023). This paper discusses certain aspects of human explanations and understanding. For example: the illusion of understanding, thinking fast (intuitive, heuristic) and slow (deliberate, methodical), and explanatory stances. It also discusses counterfactual and causal explanations.</li>
@@ -365,10 +500,42 @@ Counterfactual explanations don't use a hypothesised causal graph, so they aren'
 </details>
 <!-- Also, a very interesting experiment in terms of explainability was <https://distill.pub>. -->
 <!-- [XAI for whom]: http://arxiv.org/abs/2106.05568 -->
+<!-- -->
+<!---->
+<!-- > In short, contrastive theories argue that causal explanations inevitably involve appeal to a counterfactual case, be it a cause or event, which did not occur. A canonical example is provided by Lipton Lipton (1990): "To explain why P rather than Q, we must cite a causal difference between P and not-Q, consisting of a cause of P and the absence of a corresponding event in the history of not-Q". -->
+<!-- Also, not all causal explanations involve counterfactuals.[^funny] -->
+<!-- _Why-questions_ asking for a cause (causal explanation) can be answered via causal-counterfactual explanations. -->
+<!-- Counterfactual explanations don't use a hypothesised causal graph, so they aren't causal explanations (don't do causal attribution). In their own words: -->
+<!-- At the same time, this means that counterfactual explanations (that I called "alternative sources and outcomes") can be used to assign "virtual causes" rather than real, unless the model represents the real world via a causal graph. -->
+<!-- And this is because machine learning models are usually doing correlation, which is very useful for prediction. To do causal inference the model must be representing a causal graph that exists in the real world. -->
+<!-- "virtual causes", which are responsible for the output of a model (e.g. when we change the input and changes the output, or not causes when they don't), and real causes, related to virtual or actual causal models of the world. -->
+<!-- The paper on the [duality of models][bajorath] touches on this aspect, and how framing a model within a scientific framework (in particular causal theories), can be useful. -->
+<!-- classifies some of the selection criteria such as: proximal over distal events, abnormal or unexpected events over expected ones, and so forth. He then states (bold added): -->
+<!-- > Many of the selection criteria listed in Section 3 can be construed as the result of **choosing different objects of comparison or reference classes**. Let us consider again the fire in the barn, and let us suppose that we have in the back of our minds the picture of a normal barn. (...) the normal barn has not caught fire, it follows that an explanatorily relevant condition for this barn's catching fire must be abnormal. Thus, selection of **abnormal conditions** can be viewed as the result of comparing the explanandum object with a normal object. -->
+<!---->
+<!-- And continues: -->
+<!---->
+<!-- > (...) the difference between this barn now and this barn yesterday, i.e. we would be selecting a **precipitating** cause [proximal in the list above]. Selection of the **unexpected** may be viewed as the result of explaining the difference between an expected and an actual outcome. (...) -->
+<!---->
+<!-- Here is another illustration by Hesslow: -->
+<!---->
+<!-- > For instance, if we want to explain why the fly Ml has shorter wings than Nl, then the temperature in which the flies were raised is explanatorily irrelevant, since the temperature was the same in both cases. The mutated gene on the other hand was present in one case and absent in the other. It is, therefore, explanatorily relevant. -->
 <hr>
 <ol class="footnote-definition">
-<li id="footnote-funny">
-<p>As <a href="https://heinonline.org/hol-cgi-bin/get_pdf.cgi?handle=hein.journals/hjlt31&amp;section=29c">Counterfactuals Explanations Without Opening The Black Box</a> states: "For example, S could believe that a person is inherently more trustworthy (p) because they are a Capricorn (q)." <a href="#fr-funny-1">↩</a></p>
+<li id="footnote-lomb_hemp">
+<p>Their definitions are similar, but their conceptions are quite different. As a brief idea, Hempel considers that we are assigning phenomena to general laws, and then deducing it, or predicting a new case. <a href="#fr-lomb_hemp-1">↩</a></p>
+</li>
+<li id="footnote-miller_from_lombrozo">
+<p>From Lombrozo's work. <a href="#fr-miller_from_lombrozo-1">↩</a></p>
+</li>
+<li id="footnote-causal">
+<p>Here I am avoiding to say "causal hypotheses". For example, the section on "virtual causes" and classification argues that those involve explanations without physical causes. They are "causes" in the sense they can determine an output of a model, but will only be correlations (to the real world case) unless they are based on a physical causal graph. <a href="#fr-causal-1">↩</a></p>
+</li>
+<li id="footnote-attribution">
+<p>Attribution theory is about how people assign causes to events. <a href="#fr-attribution-1">↩</a></p>
+</li>
+<li id="footnote-mu">
+<p>An interesting overview of philosphical views on understanding, including a pluralist framerowk of understanding, and what counts as evidence of it, is given in <a href="https://www.cell.com/trends/cognitive-sciences/fulltext/S1364-6613(26)00077-X">Machine Understanding</a> (Lombrozo et. al., 2026). <a href="#fr-mu-1">↩</a></p>
 </li>
 </ol>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
@@ -475,7 +642,7 @@ Counterfactual explanations don't use a hypothesised causal graph, so they aren'
 <p>This post is an overview of the field of Explainable AI (XAI).</p>
 <hr>
 <h2 id="why-all-of-this"><a class="header" href="#why-all-of-this">Why all of this?</a></h2>
-<p>The <a href="XAI/explanation">previous post</a> described aspects of explanations in general.</p>
+<p>The <a href="#explanation">previous post</a> described aspects of explanations in general.</p>
 <p>But there are two questions that seem worth asking before moving forward:</p>
 <ol>
 <li>Why do we need this emphasis on theories of explanations for AI, but not for Physics, Chemistry, Maths? After all, all these use formulas, models and scientific models?</li>
@@ -1302,51 +1469,55 @@ When the model <span class="katex"><span class="katex-html" aria-hidden="true"><
 <p>This post, and the next one, explore the topic of <em>machine understanding</em>.</p>
 <hr>
 <h2 id="the-imitation-game"><a class="header" href="#the-imitation-game">The Imitation Game</a></h2>
-<p>The paper <a href="https://academic.oup.com/mind/article/LIX/236/433/986238">Computing Machinery and Intelligence</a> (Alan Turing, 1950) describes a game with three participants. In the first scenario the participants are:</p>
+<p>In the paper <a href="https://academic.oup.com/mind/article/LIX/236/433/986238">Computing Machinery and Intelligence</a> (1950) Turing describes a game with three participants. The game, called "The Imitation Game", was a way to replace the question <em>Can Machines Think?</em>.</p>
+<p>In the first scenario, the participants are:</p>
 <ul>
 <li>A woman: tasked to be authentic,</li>
 <li>A man: tasked to play the part of (imitate) a man,</li>
-<li>A human interrogator: tasked to guess which of the other members is a man and which is a woman (interacting via text interface).</li>
+<li>An interrogator: tasked to guess which of the other members is a man and which is a woman (interacting via text interface).</li>
 </ul>
-<p>In the second scenario, a computer takes the role of the man, and we ask: <em>Can the computer pass as a woman with the same skill a man does?</em></p>
+<p>In the second scenario, a computer takes the role of the man. <em>Could a computer perform the same as the man (statistically speaking)?</em></p>
 <p>Turing called this "The Imitation Game".</p>
 <p>A simplified version of the game is referred to as the "Turing test"; it takes the second set up and asks: <em>Can the interrogator distinguish which participant isn't a human?</em>. In this post either name will be used, unless the details become relevant.</p>
 <p>Turing's test avoids two complexities:</p>
 <ul>
-<li>Defining <em>thinking</em>,</li>
+<li>Defining <em>thinking</em> (this set up replaces the question <em>Can Machines Think?</em>),</li>
 <li>Comparing more closely brains and digital computers.</li>
 </ul>
 <p>Turing was aware of many objections and some are addressed in the paper. However, he dismisses an objection which recently became more important:</p>
 <blockquote>
 <p>May not machines carry out something which ought to be described as thinking but which is very different from what a man does? (...) if, nevertheless, a machine can be constructed to play the imitation game satisfactorily, we need not be troubled by this objection.</p>
 </blockquote>
-<h2 id="strong-ai-and-the-turing-test"><a class="header" href="#strong-ai-and-the-turing-test">Strong AI and the Turing Test</a></h2>
-<p>In <a href="https://www.beisecker.faculty.unlv.edu/Courses/PHIL%20330/Searle,%20Is%20the%20Brain&#39;s%20Mind%20a%20Computer%20Program.pdf">Is the Brain's Mind a Computer Program?</a> (1990) Searle states that <em>Strong AI advocates</em> take the Turing test as a test for machine thinking:</p>
-<blockquote>
-<p>The Turing test, as currently understood, is simply this: if a computer can perform in such a way that an expert cannot distinguish its per formance from that of a human who has a certain cognitive ability—say, the ability to do addition or to understand Chinese—then the computer also has that ability.</p>
-</blockquote>
-<p>The Strong AI advocates seem to interpret that <em>if the machine performs like a human, then it thinks</em>; but even Turing seems more sceptical:</p>
+<p>And also says, much later in the paper:</p>
 <blockquote>
 <p>The feature of using electricity is thus seen to be only a very superficial similarity [between brains and digital computers]. If we wish to find such similarities we should look rather for mathematical analogies of function.</p>
 </blockquote>
-<p>On <a href="https://www.sciencedirect.com/science/chapter/edited-volume/abs/pii/B9780122154959500120">"Could a machine think?"</a> the Strong AI assumption seems implicit and agrees with Searle's description of the view (the part in quotes is Searle's main axiom):</p>
+<p>Turing considered the ability and the program of the system, but not the "analogies of function" (to the brain).</p>
+<h2 id="strong-ai-and-the-turing-test"><a class="header" href="#strong-ai-and-the-turing-test">Strong AI and the Turing Test</a></h2>
+<p>Now consider the question (see <a href="http://www.tandfonline.com/doi/abs/10.1080/09528138908953691">Minds, machines and Searle</a>, 1989):</p>
+<blockquote>
+<p>(...) if a computer program simulates or imitates activities of ours that seem to require understanding (such as communicating in language), can the program itself be said to understand in so doing?</p>
+</blockquote>
+<p>(I would expect Turing to object to the word <em>understanding</em> there, and insists with the test of ability.)</p>
+<p>A related quote comes from <a href="https://www.beisecker.faculty.unlv.edu/Courses/PHIL%20330/Searle,%20Is%20the%20Brain&#39;s%20Mind%20a%20Computer%20Program.pdf">Is the Brain's Mind a Computer Program?</a> (1990):</p>
+<blockquote>
+<p>The Turing test, as currently understood, is simply this: if a computer can perform in such a way that an expert cannot distinguish its performance from that of a human who has a certain cognitive ability—say, the ability to do addition or to understand Chinese—then the computer also has that ability.</p>
+</blockquote>
+<p>The Strong AI view is the view the Turing test can decide whether a computer has that ability. And many of the supporters also thought that the mind (or meaning) is a symbol manipulation process.</p>
+<p>On <a href="https://www.sciencedirect.com/science/chapter/edited-volume/abs/pii/B9780122154959500120">"Could a machine think?"</a> the Strong AI assumption seems implicit and agrees with Searle's description (the part in quotes is Searle's main axiom):</p>
 <blockquote>
 <p>(...) "Syntax by itself is neither constitutive of nor sufficient for semantics." (...) to assume its truth is tantamount to begging the question against the research program of classical AI, for that program is predicated on the very interesting assumption that if one can just set in motion an appropriately structured internal dance of syntactic elements, appropriately connected to inputs and outputs, it can produce the same cognitive states and achievements found in human beings.</p>
 </blockquote>
-<p>Other related quotes being:</p>
+<p>Also here by <a href="http://www.tandfonline.com/doi/abs/10.1080/09528138908953691">harnad</a> (1989):</p>
 <blockquote>
-<p>Chinese room makes axiom 3 tempting to the unwary, (...)</p>
+<p>The computer simulation will not have a mind. The implementation [physical construction, not software] of that model as an actual mechanism, however, will pass the Total Turing Test, and we will have no better (or worse) grounds for denying that it has a mind than we have for denying that anyone else does (Harnad 1984). Does that make me a believer in Strong AI?</p>
 </blockquote>
-<p>And:</p>
-<blockquote>
-<p>Even though Searle's Chinese room may appear to be "semantically dark," he is in no position to insist, on the strength of this appearance, that rule-governed symbol manipulation can never constitute semantic phenomena, (...)</p>
-</blockquote>
-<p>The Chinese Room may be argued to be an intuition pump or metaphor that eases the way into Searle's <strong>Axiom 3</strong>, that "<em>programs are neither constitutive nor sufficient for minds</em>". But.., was Searle right?</p>
+<p>But notice that Turing seems quite carefully restricted to ability, and does not make further claims from that.</p>
 <h3 id="arguments-against-strong-ai"><a class="header" href="#arguments-against-strong-ai">Arguments Against Strong AI</a></h3>
-<ul>
-<li>
-<p><strong>The Chinese Room</strong>: Searle's Chinese Room Argument (CRA for short; from "Brains, Minds and Programs", 1980) is a thought experiment aiming to show the absurdity of the Strong AI view.</p>
-<p>Here only Searle's conclusions will be quoted:</p>
+<p>Consider a person replying to questions in an unknown language, via a set of instructions written in the person's native language. But does the person <em>know the language</em>?</p>
+<p>We wouldn't say so. And the same applies if person were replaced by a computer (and the rules by a suitable program). The computer would pass the Turing test for conversation without knowing the language.</p>
+<p>That is a simplification of Searle's Chinese Room Argument (CRA for short; from "Brains, Minds and Programs", 1980), a thought experiment aiming to show the absurdity of the Strong AI view (the claim that imitation of thinking is thinking).</p>
+<p>Let's read Searle's conclusions of the thought experiment:</p>
 <blockquote>
 <p>Now let me add the point that the Chinese Room demonstrated. Having the symbols by themselves—just having the syntax—is not sufficient for having the semantics. Merely manipulating symbols is not enough to guarantee knowledge of what they mean.</p>
 </blockquote>
@@ -1355,23 +1526,41 @@ When the model <span class="katex"><span class="katex-html" aria-hidden="true"><
 <blockquote>
 <p>You can't get semantically loaded thought contents from formal computations alone, (...)</p>
 </blockquote>
-<p>A similar argument by <a href="https://aclanthology.org/2020.acl-main.463/">Koller and Bender</a> is that machines can't learn intents from <em>form</em> alone (symbols) though they may if trained on e.g. meaning pairs. They also describe their own <em>Octopus test</em> for language understanding and comment on Searle's Chinese Room:</p>
+<p>There are many responses to the CRA, here is one that I find interesting, from <a href="https://www.sciencedirect.com/science/chapter/edited-volume/abs/pii/B9780122154959500120">"Could a machine think?"</a>:</p>
+<blockquote>
+<p>Even though Searle's Chinese room may appear to be "semantically dark," he is in no position to insist, on the strength of this appearance, that rule-governed symbol manipulation can never constitute semantic phenomena, (...)</p>
+</blockquote>
+<p>Similarly, <a href="http://www.tandfonline.com/doi/abs/10.1080/09528138908953691">Harnad</a> suggests that symbols need to be grounded:</p>
+<blockquote>
+<p>With symbols defined only in terms of still more symbols, their meanings appear to be "ungrounded". The problem is rather like trying to learn Chinese from a Chinese dictionary alone, without any prior knowledge of Chinese (or even of English or the sensory world).</p>
+</blockquote>
+<p>There are a few separate problems here, as far as I can see:</p>
+<ol>
+<li>Criticism of <em>symbolic functionalism</em> / <em>Strong AI</em>: these hold that "mind equals symbol processing" and is tested via the Turing test. The criticism is that syntax isn't enough for semantics (symbols don't have meaning).
+<ul>
+<li>Harnad states this criticism as "(...) trying to learn Chinese from a Chinese dictionary alone, without any prior knowledge of Chinese (...)" (What meaning can a child learn by only ever interacting with words in a book, never experiencing anything else?).</li>
+</ul>
+</li>
+<li>Only physical hardware (like the brain) can think, not a simulation of it (just like a simulation of a plane can't fly).</li>
+<li>Harnad's considers that <em>if</em> the simulation informs a successful implementation, then there is some truth to it, as he states:</li>
+</ol>
+<blockquote>
+<p>Computer programs don't understand (though they can in principle model formally all of the relevant causal factors in understanding).</p>
+</blockquote>
+<p><a href="https://aclanthology.org/2020.acl-main.463/">Koller and Bender</a> state that LLMs can't learn intents (what words refer to) if trained from <em>language form</em> alone (symbols). But they consider that computers may develop further if trained on e.g. meaning pairs. They also describe their own <em>Octopus test</em> for language understanding and comment on Searle's Chinese Room:</p>
 <blockquote>
 <p>Searle's thought experiment begins from the premise that it is possible to manipulate forms well enough to be indistinguishable from a system that understands the meaning of the forms, reasons about it, and responds appropriately. We observe that much recent work in NLP claims to be building systems where not only the runtime system but in fact also the process for building it only has access to form.</p>
 </blockquote>
-</li>
-<li>
-<p><strong>False Positives</strong>: Searle's argument aside, the record shows that simple programs can be <em>mistakenly assumed to be thinking</em> by human evaluators.</p>
+<p>Searle's argument aside, the record shows that simple programs can be <em>mistakenly assumed to be thinking</em> by human evaluators.</p>
 <p>Humans anthropomorphise language easily (assigning a mind behind it), as the <a href="https://en.wikipedia.org/wiki/ELIZA_effect">ELIZA effect</a> has shown. A similar case was <a href="https://en.wikipedia.org/wiki/Clever_Hans">Clever Hans</a>; Hans was a horse assumed to understand arithmetic, but was using social queues to guess the result as it was shown later on (still impressive, but a different capability).</p>
-<p>This has happened in recent times as well, <a href="https://www.youtube.com/watch?v=yKbeCvOKvMchttps://www.cell.com/trends/cognitive-sciences/fulltext/S1364-6613(26)00077-X">with LLMs</a>; for example, a model taken to have learnt "a world model" was later on shown to be memorising (or using local rules and heuristics).</p>
-</li>
-</ul>
+<p>This has happened in recent times as well, <a href="https://www.youtube.com/watch?v=yKbeCvOKvMc">with LLMs</a>; for example, a model taken to have learnt "a world model" was later on shown to be memorising (or using local rules and heuristics).</p>
 <!-- And trusting output generated without an actual reasoning behind can be dangerous. -->
 <p>The take aways seem to be that:</p>
 <ul>
 <li>We aren't very good evaluators of simulated capabilities;</li>
 <li>Internal mechanisms of a network may help us do precisely that;</li>
 </ul>
+<!-- The Chinese Room may be argued to be an intuition pump or metaphor that eases the way into Searle's **Axiom 3**, that "_programs are neither constitutive nor sufficient for minds_". But.., was Searle right? -->
 <h2 id="meaning"><a class="header" href="#meaning">Meaning</a></h2>
 <p>A central part of the issue of machine understanding and thinking involves <em>meaning</em>. Let's now step back and ask: <em>But what is meaning?</em></p>
 <p>Searle states that <em>meaning</em> is what the symbols refer to:</p>
@@ -1416,8 +1605,7 @@ When the model <span class="katex"><span class="katex-html" aria-hidden="true"><
 </blockquote>
 <p>He says that, to <em>think</em> computers must "duplicate the specific causal powers of brains, and it could not do that just by running a formal program."</p>
 <p>So overall his view is that a running computer program, on a standard computer, is symbol processing without meaning (exemplified by the CRA), and the difference (which also <em>adds meaning in</em>) is to be found in the organisation and causal structure of the brain which computers (as currently designed) lack.</p>
-<p>Also, the causal structure isn't about adding a robotic body, but about the kind of causation within the neural network.</p>
-<p>Fascinating. But it's worth pondering here:</p>
+<p>Also, the causal structure isn't about adding a robotic body, but about the kind of causation within the neural network. But it's worth pondering here:</p>
 <ul>
 <li><em>Why is about meaning that require a particular organisation and causal powers (such as that of brains)?</em></li>
 <li>Conversely, we can push on the Strong AI view: What if all that is needed is a rich representations of (grounded)-symbols, links between them, and appropriate input-output mapping (processing)? Form alone does seem insufficient, and was refuted by <a href="https://aclanthology.org/2020.acl-main.463/">Koller and Bender</a> but what about rich representations of symbols connected to multimodal perceptions? This is what they suggest in Section 7 (among other options):</li>
@@ -1429,73 +1617,107 @@ When the model <span class="katex"><span class="katex-html" aria-hidden="true"><
 <p>Let's assume that we are not interested in a modern computer that develops a mind with an actual self, understanding, and thoughts, but a modern computer that carries out the computations of those processes, solves problems, represents things internally in a rich, and understandable (by us) way and so forth.</p>
 <p>It may even do research and discover things.</p>
 <p>What would we call what these machines do? What are the limits of it? Would they be more than just useful-ish computers?</p>
+<!-- https://www.cell.com/trends/cognitive-sciences/fulltext/S1364-6613(26)00077-X -->
 <!-- [semantic_net]: https://en.wikipedia.org/wiki/Semantic_network -->
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
-<h1 id="accounts-of-understanding"><a class="header" href="#accounts-of-understanding">Accounts of Understanding</a></h1>
-<p>On the one hand we have the Strong AI advocates which rely on the Turing test and overt behaviour as a test for thinking and understanding.</p>
-<p>On the other hand Searle claims that a machine doing only symbol manipulation won't learn meanings and consequently won't think nor understand. In fact the former method has many other objections and short-comings (as seen in <a href="#machine-understanding">Machine Understanding</a>)</p>
-<p>In practice what we see researchers doing is:</p>
+<h1 id="machine-understanding-revisited"><a class="header" href="#machine-understanding-revisited">Machine Understanding Revisited</a></h1>
+<p>This post continues the topic of <a href="#machine-understanding">Machine Understanding I</a>.</p>
+<hr>
+<h2 id="recap"><a class="header" href="#recap">Recap</a></h2>
 <ul>
-<li>Carrying out tests and performance benchmarks that test for out of distribution generalisation (or memorisation), transfer learning and so forth;</li>
-<li>Inspecting internal structures (say general ones, algorithms).</li>
+<li>The Strong AI view: argues that the <a href="https://academic.oup.com/mind/article/LIX/236/433/986238">Turing test</a> is a test for thinking and understanding (if they pass, they think).</li>
+<li><a href="https://www.beisecker.faculty.unlv.edu/Courses/PHIL%20330/Searle,%20Is%20the%20Brain&#39;s%20Mind%20a%20Computer%20Program.pdf">Searle's view</a>: a machine doing only symbol manipulation can't learn meaning, and consequently won't think nor understand.</li>
+<li>Intermediate views usually add extra requirements:  <!-- - Arguing that symbol grounding isn't always needed (e.g. [David Chalmers][chalmers]); -->
+<ul>
+<li>Forming the right internal structures,</li>
+<li>Symbol grounding (Harnad, <a href="https://aclanthology.org/2020.acl-main.463/">Koller and Bender</a>),</li>
+<li>Careful <a href="https://www.youtube.com/watch?v=yKbeCvOKvMc">evaluation of models</a>.</li>
 </ul>
-<p>A question I find interesting is, closer to Searle's Weak AI ideas:<em>In the case of learning machines, what kind of programs do / can they give rise to?</em></p>
-<p>Are they more like look-up tables? Or local rules and heuristics? Or maybe general algorithms? A mixture of all these? Or what are they?</p>
-<h2 id="machine-understanding-revisited"><a class="header" href="#machine-understanding-revisited">Machine Understanding Revisited</a></h2>
-<p>In the paper <a href="https://www.cell.com/trends/cognitive-sciences/fulltext/S1364-6613(26)00077-X">"Machine Understanding"</a> (2026), Lombrozo et. al. consider <em>understanding</em> as defined for a system <em>S</em> and a task <em>T</em> e.g. "<em>Do LLMs (S) understand language (T)?</em>".</p>
-<p>They suggest four <em>accounts</em> (or views) of a system's understanding of a task T (two of these are "optional") and <em>a framework</em> to specify <em>S</em> which we won't discuss here.</p>
-<p>A key idea in the paper is that <em>evidence of understanding</em> presupposes a particular view of <em>what understanding is</em>. An example contextualises this idea:</p>
+</li>
+</ul>
+<h2 id="paper"><a class="header" href="#paper">Paper</a></h2>
+<!-- We want to design machines that understand or to make sure they understand! Otherwise, they may fail and be harmful. So we need to think about understanding.
+History of understanding? Examples of understanding? E.g. a mechanism on a real system, a simplified system, an analogy, a metaphor, a "fitting model", tinkering & programming, a person, a social situation; Types of systems & Types of explanations?
+-->
+<p>A <a href="https://www.cell.com/trends/cognitive-sciences/fulltext/S1364-6613(26)00077-X">recent article</a> (Lombrozo et. al. 2026) considers that <em>understanding</em> requires specifying a system and a task: Does System (<em>S</em>) understand task (<em>T</em>)?</p>
+<p>But what is understanding? Rather than advocating for a view, the identify <em>four common views</em> defining what understanding is from each perspective.</p>
+<p>The paper uses examples to make the discussion more vivid and concrete. The one belows highlights the 4 accounts/views of understanding (bold is mine):</p>
 <blockquote>
-<p>We can now consider a more encompassing example. Imagine four (hypothetical) scientists debating whether a given AI system understands anxiety. Dr. M's evidence comes from an analysis of internal representations: a decoding technique has revealed intermediate layers that correspond to key features of anxiety. Dr. A's evidence comes from performance: the system shows excellent performance on key benchmarks. Dr. E's evidence comes from the system's history: its training and interactions in the world. And Dr. P's evidence comes from phenomenology – an account of subjective experience and how the system does (or doesn’t) experience anxiety. (...) if that [the account of understanding] isn't made explicit and introduced into the debate, these scientists will simply talk past one another.</p>
-<p>(...)</p>
-<p>Taken together, this categorization of the different accounts of understanding offers a potential antidote to a major limitation in current AI evaluation practices: over-reliance on singular or aggregate performance metrics (153; 154; 155).</p>
+<p>Imagine four (hypothetical) scientists debating whether a given AI system understands anxiety. Dr M's evidence comes from <strong>internal representations</strong>: a decoding technique has revealed intermediate layers corresponding to key features of anxiety. Dr A's evidence comes from <strong>performance</strong>: the system shows excellent performance on key benchmarks. Dr E's evidence comes from the <strong>system's history</strong>: its training and interactions in the world. And Dr P's evidence comes from phenomenology—an account of <strong>subjective experience</strong> and how the system does (or does not) experience anxiety. Whose evidence should take precedence, especially when the scientists reach conflicting conclusions? The answer is that it depends on one's account of understanding, and if that is not made explicit and introduced into the debate, these scientists will simply talk past one another.</p>
 </blockquote>
-<p>They also state the following hypothetical example (informally shortened):</p>
+<p>Lastly, they consider how the goals of stakeholders can help select an account of understanding for a system (bold is mine):</p>
 <blockquote>
-<p>When law students take the bar exam (...) the scores plausibly reflect not only relevant content knowledge, but also relevant experiences and abilities (a mix of model-, ability, and etiologybased considerations). GPT-4 can now score within the top 10% on the bar exam (156), and could perform better soon. But this will not reflect any real-world legal experience, and it might not reflect the generalization ability that the test assesses in humans. Does it possess legal understanding?</p>
-<p>(...)</p>
-<p>Making an inference from some source of evidence (bar exam performance) to a claim about understanding requires some account of understanding. When that inferential step is spelled out, we can better assess whether it is justified.</p>
-</blockquote>
-<p>A very interesting idea, not always clear in research articles, is that the goals of stake holders may hint to the kind of requirements we should aim for (e.g. account of understanding):</p>
-<blockquote>
-<p>Which approach to understanding is most useful will depend on the goals of stakeholders and of a given AI system (see Table 1), and which account is adopted can have implications for whether machine understanding is a goal we ought to pursue.</p>
-</blockquote>
-<p>Let's expand on two of the <em>accounts</em>:</p>
-<ol>
-<li><em>Model-based</em>:</li>
-</ol>
-<blockquote>
-<p>The basic intuition behind model-based accounts is that understanding is a matter of what a system has "inside" – whether that's particular representations, algorithms, or other internal properties.</p>
-<p>(...)
-A challenge for model-based accounts is defining which internal properties constitute understanding.</p>
-</blockquote>
-<p>This view accounts for MULT understading more than LOOK-UP due to the structure (considers the relationship between multiplicands).</p>
-<p>Decoding layers, which is mentioned a few times in the paper, or computing saliency maps and feature importances are post hoc XAI methods. Decoding a layers may be considered a mechanistic interpretability method, depending on how it is done.</p>
-<p>Other areas are: the design of interpretable and or causal models.</p>
-<ol start="2">
-<li><em>Ability-based</em></li>
-</ol>
-<blockquote>
-<p>On ability-based accounts, a system's understanding is constituted by its performance or range of behaviors, rather than the internal features that give rise to them.</p>
-</blockquote>
-<p>They argue that benchmarks are how researchers try to answer the question of performance. But then, there is the question for general ability and where there may be the need to "look inside".</p>
-<p>We have partly considered these two earlier as <em>internal representations</em> and <em>overt behaviour</em> (Turing test), respectively.</p>
-<p>The paper includes <em>etiology</em> and <em>phenomenology</em> based add-ons for the two <em>accounts</em> given above; they are quite interesting. The former (etiology based) is related to the training process; models trained on specific datasets or ways may in principle be unable to develop certain structures, despite any claims for them. The latter (phenomenology-based) is related to subjective experience. We won't discuss them further in this overview.</p>
-<p>An interesting aspects of the paper is the use of a story or hypothetical to frame and illustrate the methods and accounts, such as Dr. Benchmark and Dr. Decode.</p>
-<p>Each account suggests ways to test for understanding under that account (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">U</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>). But it may also add evidence of understanding in general (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">U</span></span></span></span>). They state (bold is mine):</p>
-<blockquote>
-<p>Having offered a landscape for possible views about understanding, it might seem attractive to develop benchmarks corresponding to each. Unfortunately, doing so would miss the point: benchmarks will reflect <strong>performance</strong> that could <strong>only constitute understanding on an ability-based account</strong>. On model-based accounts, benchmarks can only offer indirect evidence (for internal properties).</p>
-<p>(...)</p>
-<p>Imagine four (hypothetical) scientists debating whether a given AI system understands anxiety. Dr. M's evidence comes from an analysis of <strong>internal representations</strong>: a decoding technique has revealed intermediate layers that correspond to key features of anxiety. Dr. A's evidence comes from <strong>performance</strong>: the system shows excellent performance on key benchmarks. Dr. E's evidence comes from the <strong>system's history: its training and interactions in the world</strong>. And Dr. P's evidence comes from <strong>phenomenology</strong> – an account of subjective experience and how the system does (or doesn't) experience anxiety. <strong>Whose evidence should take precedence, especially when the scientists reach conflicting conclusions?</strong> The answer is that it <strong>depends on one's account of understanding</strong>, and if that isn't made explicit and introduced into the debate, these scientists will simply talk past one another.</p>
+<p>Which approach to understanding is most useful will depend on the goals of <strong>stakeholders</strong> and of a given <strong>AI system</strong>, and which <strong>account</strong> is adopted can have implications for whether machine understanding is a goal we ought to pursue.</p>
 </blockquote>
 <pre class="mermaid">venn-beta
   title Understanding in practice
   set Stakeholder
   set "AI System"
   set Account
-  union Stakeholder,Account,"AI System"["Analysis"]
+  union Stakeholder,Account,"AI System"["Ideal"]
 </pre>
 
+<p>Let's now consider each account of understanding.</p>
+<h3 id="model-based-accounts"><a class="header" href="#model-based-accounts">Model-based accounts</a></h3>
+<p>Model-based accounts consider understanding to be:</p>
+<blockquote>
+<p>(...) a matter of what a system has "inside": particular representations, algorithms, or other internal properties.</p>
+</blockquote>
+<!-- and, -->
+<!---->
+<!-- > (...) taking some internal representation or world model to constitute understanding is the core of a model-based approach. -->
+<p>With a challenge of:</p>
+<blockquote>
+<p>(...) defining <em>which</em> internal properties constitute understanding and establishing reliable methods for evaluating those properties.</p>
+</blockquote>
+<p>As I read it, the evidence of internal structures can come from:</p>
+<ul>
+<li>Designing knowledge structures or decoding them (e.g. intrinsic XAI methods), these are <em>direct evidence</em>.</li>
+<li>Extrinsic XAI methods (<em>indirect evidence</em>). For example post-hoc methods (e.g. SHAP and LIME, Saliency Maps, Counterfactuals) <em>may</em> suggest internal structures. Similarly reusing a layer for a different task (transfer learning) may be indirect evidence of internal representations. Frequently, these methods help a human build a model of the model (and don't provide evidence of internal model structure).</li>
+<li>Adequate Tests: some can provide indirect evidence of internal structure; they are direct evidence for ability-based accounts (see next section).</li>
+</ul>
+<h3 id="ability-based-account"><a class="header" href="#ability-based-account">Ability-based Account</a></h3>
+<p><em>Ability-based</em> accounts consider understanding to be:</p>
+<blockquote>
+<p>(...) constituted by its performance or behaviors, not the internal features that give rise to them.</p>
+</blockquote>
+<p>This one is at the root related to Wittgenstein "meaning is use" and to the "Turing test". Both relate to how performance on a benchmark (if it benchmarks the right thing) could constitute understanding. But evaluations in AI are <a href="https://www.youtube.com/watch?v=yKbeCvOKvMc">not always well designed</a> (nor carefully analysed or correctly interpreted).</p>
+<p>In that light, they recall someone else's idea to improve evaluation of AI models:</p>
+<blockquote>
+<p>Buckner argues that future evaluations could instead draw inspiration from comparative psychology, adopting rigorous, species-fair testing protocols that assess underlying cognitive capacities rather than just surface-level performance [125].</p>
+</blockquote>
+<p>Both ability-based understanding (via generalisatio tasks) or model-based understanding
+(via finding suitable representations) can often separate between systems that memorise versus others with more general concepts; that is, as long as the test is correctly designed, and the encoded representation can be found.</p>
+<p>These approaches can also be complementary, or disprove one another.</p>
+<h3 id="other-accounts"><a class="header" href="#other-accounts">Other accounts</a></h3>
+<p>The remaining two accounts are less central, but still complementary to ability or model-based accounts, and are briefly described next.</p>
+<ul>
+<li>Etiology-based accounts: is about the causal history of the system's development (e.g. in the learning process). Think of a model as a painting, and each stroke is an additional etiological datapoint; in the case of AIs, this is represented by the dataset (e.g. quality and diversity of data) and how it is used to learn from it (via training a model).</li>
+<li>Phenomenology-based accounts are related to subjective experience. We won't discuss them further in this overview.</li>
+</ul>
+<blockquote>
+<p>[!INFO]
+The accounts and questions to guide AI research are presented in the paper's Table 1, and seem useful.</p>
+</blockquote>
+<!-- Ability vs Model is the general view of defining an object by how it behaves/what it does vs how the parts interact (e.g. replace "it" by "matter"). It is possible that, by careful design of layers or architectures where each layer/part encodes a distinct concept.-->
+<h2 id="concluding-remarks"><a class="header" href="#concluding-remarks">Concluding remarks</a></h2>
+<p>The four-accounts framework can help researchers frame relate challenges in the AI lifecycle. The paper makes this clear with one example and one abstract paragraph. The concrete example is (bold was added):</p>
+<blockquote>
+<p>Consider an ImageNet-trained system that classifies a picture as "class 949" [63]. What (if anything) does the system understand? On a <strong>model-based</strong> approach, one might use decoding techniques to identify which image features are associated with class 949. On an <strong>ability-based</strong> approach, one might assess classification performance: which images does the system classify as 949? On an <strong>etiology-based</strong> view, the place to look is the system’s history: What are the images used to train class 949 images of? (Strawberries.) What were human coders referring to when labeling these images? (Strawberries.)</p>
+</blockquote>
+<p>And the abstracted view:</p>
+<blockquote>
+<p>(...) data and annotation bias (a largely etiological challenge), the black box problem (a largely model-based challenge; see Box 5), and OOD robustness (an ability-based challenge). However, they can be powerfully recast as specific concerns about the understanding a system does or does not possess.</p>
+</blockquote>
+<p><em>For machines</em>, we look at the coded or learnt program; <em>for humans</em>, we don't look at the brain. Hence, for humans, we only have different kinds of ability-based tests and can only ever <em>infer</em> internal representations (or assume the human has access to it, and can describe it). Had we the have distinct practices (e.g. looking at the brain) then there would be more symmetry between humans and machine understanding.</p>
+<!-- (Incidentally the paper's title can be read as "How to understand machines" or "How machines understand". This may be in purpose, but I don't like it.) -->
+<p>In studies of explanation (including of AI systems) it is usually stated that explanations are always for an audience: the kind of explanation is dependent on those involved.</p>
+<p>Explanations in AI may benefit from considering the participants/stakeholders, type of system, and account of understanding when producing the explanation (as shown in the Venn diagram given earlier).</p>
+<!-- [churchlands]: https://www.sciencedirect.com/science/chapter/edited-volume/abs/pii/B9780122154959500120 -->
+<!-- - Carrying out tests and performance benchmarks that test for out of distribution generalisation (or memorisation), transfer learning and so forth; -->
+<!-- - Inspecting internal structures (say general ones, algorithms). -->
+<!--     - A question I personally find interesting is: _What kinds of programs do / can learning machines give rise to?_ Are they more like look-up tables? Or local rules and heuristics? Or maybe general algorithms? A mixture of all these? Or what are they? Eventually, this questions will be discussed in detail. -->
+<!---->
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
 <h1 id="connectivism"><a class="header" href="#connectivism">Connectivism</a></h1>
 <p>Personal comment: I disagree the theory's definition of <em>learning</em>, but agree with their view of <em>knowledge</em> in the digital era and the consequences of it.</p>
